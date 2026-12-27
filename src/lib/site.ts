@@ -48,7 +48,10 @@ export function plain(html: string, n = 160): string {
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return t.length > n ? t.slice(0, n).trimEnd() + '…' : t;
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > n * 0.6 ? cut.slice(0, sp) : cut).trimEnd().replace(/[,.;:·—-]$/, '') + '…';
 }
 
 export const NO_TITLE = 'തലക്കെട്ടില്ലാത്ത കുറിപ്പ്';

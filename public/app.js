@@ -245,7 +245,7 @@
     var resumeBar = document.querySelector('[data-resume]');
     var saved = 0;
     try { saved = parseFloat(localStorage.getItem(posKey) || '0') || 0; } catch (e) {}
-    if (resumeBar && saved > 0.06 && saved < 0.97) {
+    if (resumeBar && saved > 0.15 && saved < 0.97) {
       resumeBar.hidden = false;
       resumeBar.querySelector('button').addEventListener('click', function () {
         var h = document.body.scrollHeight - window.innerHeight;
