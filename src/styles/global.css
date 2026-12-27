@@ -579,3 +579,11 @@ h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .paper::before, .paper::after { display: none; }
 .btn, .tag, .tool, .card, .paper, .seg, input, select, textarea { border-radius: 0; }
 [data-theme='dark'] { --cobalt: #e06a6a; --cobalt-2: #f08a8a; --turq: #e06a6a; --terra: #e06a6a; --gold: #e06a6a; }
+
+/* Malayalam must not be letterspaced: tracking splits its conjuncts. */
+.eyebrow, .article-meta, .tag, .ui, .btn, .label-pill, .meta, .card .meta, figcaption, .caption {
+  letter-spacing: normal !important;
+}
+.eyebrow { font-size: .82rem; }
+.article-meta { font-size: .84rem; }
+.brand span, .wordmark { letter-spacing: .18em; }
