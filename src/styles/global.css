@@ -587,3 +587,24 @@ h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .eyebrow { font-size: .82rem; }
 .article-meta { font-size: .84rem; }
 .brand span, .wordmark { letter-spacing: .18em; }
+
+/* Content images: one shape, full column, own line; captions sit under their image. */
+.prose img, .prose .post-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 0;
+}
+.prose p > img, .prose span > img { margin: 1.5rem 0; }
+.prose table { display: block; width: 100%; margin: 1.4rem 0; border-collapse: collapse; }
+.prose table img { margin: 0 auto; }
+.prose td.tr-caption, .prose .tr-caption, .prose figcaption {
+  font-size: .82rem;
+  line-height: 1.7;
+  color: var(--ink-faint);
+  text-align: center;
+  padding-top: .5rem;
+}
+.prose figure { margin: 1.6rem 0; }
