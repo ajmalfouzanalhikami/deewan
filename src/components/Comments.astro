@@ -1,0 +1,42 @@
+---
+interface Props { term: string; title: string }
+const { term, title } = Astro.props;
+const APP_ID = import.meta.env.PUBLIC_CUSDIS_APP_ID || '';
+---
+<div class="comments-box">
+  {APP_ID ? (
+    <>
+      <div id="cusdis_thread"
+        data-host="https://cusdis.com"
+        data-app-id={APP_ID}
+        data-page-id={term}
+        data-page-url={`https://ajmalfouzanalhikami.github.io/deewan/${term}/`}
+        data-page-title={title}
+        data-theme="light">
+      </div>
+      <script is:inline define:vars={{ app: APP_ID }}>
+        (function () {
+          var mount = function () {
+            var s = document.createElement('script');
+            s.src = 'https://cusdis.com/js/cusdis.es.js';
+            s.async = true;
+            s.defer = true;
+            document.body.appendChild(s);
+          };
+          var el = document.getElementById('cusdis_thread');
+          if (!el) return;
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) {
+              es.forEach(function (e) { if (e.isIntersecting) { mount(); io.disconnect(); } });
+            }, { rootMargin: '400px' });
+            io.observe(el);
+          } else { mount(); }
+        })();
+      </script>
+    </>
+  ) : (
+    <p class="ui" style="font-size:.82rem;color:var(--ink-faint);margin-top:1.2rem">
+      അഭിപ്രായങ്ങൾ ഉടൻ ഇവിടെ തുറക്കും.
+    </p>
+  )}
+</div>

@@ -5,6 +5,7 @@ import { allPosts, render } from '../../../lib/posts';
 import commentsData from '../../../data/comments.json';
 import VoicePlayer from '../../../components/VoicePlayer.astro';
 import ReadingControls from '../../../components/ReadingControls.astro';
+import Comments from '../../../components/Comments.astro';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -153,11 +154,7 @@ const jsonld = {
         <p class="ui" style="font-size:.9rem;color:var(--ink-faint);margin-top:1.4rem">ഈ ലേഖനത്തിന് പഴയ ബ്ലോഗിൽ പ്രതികരണങ്ങളൊന്നും ഇല്ലായിരുന്നു.</p>
       )}
 
-      <div style="margin-top:1.6rem" data-giscus data-term={d.slug}></div>
-      <p class="ui" style="font-size:.78rem;color:var(--ink-faint);margin-top:.6rem">
-        അഭിപ്രായം എഴുതാൻ GitHub അക്കൗണ്ട് വേണം. അഭിപ്രായങ്ങൾ ഇവിടെ മോഡറേറ്റ് ചെയ്യുന്നു:
-        അംഗീകരിച്ചതു മാത്രമേ പ്രദർശിപ്പിക്കൂ. GitHub ഇല്ലാത്തവർക്ക് നേരിട്ട് അയക്കാം.
-      </p>
+      <Comments term={d.slug} title={title} />
     </section>
   </article>
 

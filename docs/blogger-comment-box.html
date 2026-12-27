@@ -1,0 +1,26 @@
+<!-- Deewan comment box for Blogspot.
+     Paste this once, in Blogger: Theme -> Customise -> Edit HTML, just before </body>.
+     It renders the same comment thread as the new site, keyed to the same article,
+     so a comment written on either surface appears on both.
+     Replace APP_ID_HERE with the app id from the comment service dashboard. -->
+<div id="deewan-comments" style="max-width:44rem;margin:2.5rem auto;padding:0 1rem"></div>
+<style>
+  /* hide Blogger's own comment form and thread: one store, one thread */
+  #comments, .comments, #Blog1_comments-block-wrapper { display: none !important; }
+</style>
+<script>
+(function () {
+  var m = location.pathname.match(/^\/(\d{4})\/(\d{2})\/(.+)\.html$/);
+  if (!m) return;
+  var pageId = m[1] + '/' + m[2] + '/' + m[3];
+  var host = document.getElementById('deewan-comments');
+  if (!host) return;
+  host.innerHTML = '<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="APP_ID_HERE"'
+    + ' data-page-id="' + pageId + '" data-page-url="' + location.href + '"'
+    + ' data-page-title="' + document.title.replace(/"/g, '&quot;') + '"></div>';
+  var s = document.createElement('script');
+  s.src = 'https://cusdis.com/js/cusdis.es.js';
+  s.async = true;
+  document.body.appendChild(s);
+})();
+</script>
