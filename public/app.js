@@ -646,6 +646,52 @@
     draw();
   }
 
+
+  /* ---------- bookmarks + reading history (device only) ---------- */
+  var HKEY = 'deewan:history', BKEY = 'deewan:bookmarks';
+  var rd = function (k) { try { return JSON.parse(localStorage.getItem(k) || '[]') || []; } catch (e) { return []; } };
+  var wr = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var BASE = '/' + (location.pathname.split('/')[1] || '') + '/';
+  var artEl = document.querySelector('[data-slug]');
+  if (artEl) {
+    var sl = artEl.dataset.slug;
+    var tEl = document.querySelector('.article-head h1');
+    var dEl = document.querySelector('.article-head .eyebrow');
+    var rec = { s: sl, t: tEl ? tEl.textContent : document.title, d: dEl ? dEl.textContent : '', at: Date.now() };
+    var hist = rd(HKEY).filter(function (x) { return x.s !== sl; });
+    hist.unshift(rec);
+    wr(HKEY, hist.slice(0, 60));
+    var bmBtn = document.querySelector('[data-bookmark]');
+    if (bmBtn) {
+      var has = function () { return rd(BKEY).some(function (x) { return x.s === sl; }); };
+      bmBtn.setAttribute('aria-pressed', String(has()));
+      bmBtn.addEventListener('click', function () {
+        var list = rd(BKEY);
+        var i = -1;
+        list.forEach(function (x, j) { if (x.s === sl) i = j; });
+        if (i >= 0) { list.splice(i, 1); bmBtn.setAttribute('aria-pressed', 'false'); }
+        else { list.unshift(rec); bmBtn.setAttribute('aria-pressed', 'true'); }
+        wr(BKEY, list.slice(0, 200));
+      });
+    }
+  }
+  var shelfEl = document.querySelector('[data-shelf]');
+  if (shelfEl) {
+    var draw = function (sel, items, empty) {
+      var el = shelfEl.querySelector(sel);
+      if (!el) return;
+      if (!items.length) {
+        el.innerHTML = '<p class="ui" style="font-size:.88rem;color:var(--ink-faint);margin:.4rem 0">' + empty + '</p>';
+        return;
+      }
+      el.innerHTML = items.map(function (x) {
+        return '<a class="tl-item" href="' + BASE + x.s + '/"><time>' + (x.d || '') + '</time><span class="t">' + x.t + '</span></a>';
+      }).join('');
+    };
+    draw('[data-shelf-bookmarks]', rd(BKEY), 'ഇതുവരെ ഒന്നും സൂക്ഷിച്ചിട്ടില്ല. ഒരു ലേഖനത്തിൽ "സൂക്ഷിക്കുക" അമർത്തൂ.');
+    draw('[data-shelf-history]', rd(HKEY).slice(0, 12), 'ഈ ഉപകരണത്തിൽ ഇതുവരെ വായനയില്ല.');
+  }
+
   /* ---------- studio ---------- */
   var studio = document.querySelector('[data-studio]');
   if (studio) {

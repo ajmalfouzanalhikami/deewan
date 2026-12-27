@@ -45,6 +45,24 @@ const longest = [...posts].sort((a, b) => b.data.wordCount - a.data.wordCount).s
     </div>
   </section>
 
+  <section class="wrap" style="padding:2rem 0 0" data-shelf>
+    <div class="eyebrow">എന്റെ അലമാര</div>
+    <h2 style="font-size:1.4rem;margin:.4rem 0 1rem">സൂക്ഷിച്ചവയും വായിച്ചവയും</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+      <div>
+        <div class="ui" style="font-size:.8rem;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase">സൂക്ഷിച്ചവ</div>
+        <div data-shelf-bookmarks></div>
+      </div>
+      <div>
+        <div class="ui" style="font-size:.8rem;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase">വായനാചരിത്രം</div>
+        <div data-shelf-history></div>
+      </div>
+    </div>
+    <p class="ui" style="font-size:.78rem;color:var(--ink-faint);margin-top:1rem">
+      ഈ പട്ടിക ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്നു; ഒരു സർവറിലേക്കും പോകുന്നില്ല.
+    </p>
+  </section>
+
   <section class="wrap" style="padding:2rem 0 3.5rem">
     <div class="eyebrow">ദീർഘലേഖനങ്ങൾ</div>
     <div class="related-grid" style="margin-top:.8rem">
