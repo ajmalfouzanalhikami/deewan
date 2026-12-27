@@ -135,10 +135,11 @@ html[data-theme='t13'] {
   --line: #ececeb; --cobalt: #2f3a40; --cobalt-2: #46535b; --turq: #2f3a40; --terra: #2f3a40; --gold: #2f3a40;
   --radius: 0px;
 }
-html[data-theme='t13'] h1 { font-family: 'Manjari', sans-serif; font-weight: 400; letter-spacing: -.012em; line-height: 1.3; font-size: clamp(1.9rem, 4.8vw, 3rem); }
+html[data-theme='t13'] h1 { font-family: 'Noto Serif Malayalam', serif; font-weight: 500; letter-spacing: -.005em; line-height: 1.34; font-size: clamp(1.9rem, 4.6vw, 2.9rem); }
 html[data-theme='t13'] .paper, html[data-theme='t13'] .paper::before, html[data-theme='t13'] .paper::after { box-shadow: none; border: 0; }
 html[data-theme='t13'] .article-head h1 { max-width: 22ch; }
-html[data-theme='t13'] .prose, html[data-theme='t13'] .article-head .inner { max-width: 33rem; margin-inline: auto; }
+html[data-theme='t13'] .prose, html[data-theme='t13'] .article-head .inner { max-width: 36rem; margin-inline: auto; }
+html[data-theme='t13'] .prose p { line-height: 2.05; }
 html[data-theme='t13'] .eyebrow { font-family: 'Manjari', sans-serif; font-weight: 500; letter-spacing: .42em; color: var(--ink-faint); }
 html[data-theme='t13'] .article-meta { letter-spacing: .12em; color: var(--ink-faint); }
 html[data-theme='t13'] .tag { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .1rem 0; }

@@ -7,6 +7,8 @@ slug: "2022/07/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/07/blog-post.html"
 cover: "/deewan/images/1ce06692a7.webp"
 excerpt: "വർഷങ്ങൾക്ക് മുമ്പ് സൗദി അറേബ്യയുടെ ഗ്രാന്റ് മുഫ്തിയുടെ ഫോണിലേക്ക് ഒരു കോൾ . അല്ലയോ ശൈഖ് , ജനങ്ങൾക്ക് ആവശ്യമുളള വിവിധ വിഷയങ്ങളിൽ ഫത്‌വ നൽകാൻ പണ്ഡിതന്മാരെ വേണം. എളുപ്പത്തിൽ ബന്ധപ്പെടാൻ ഓരോ പട്ടണത്തിലും ഓരോ മുഫ്തി വേണമെന്നാണ് എന്റെ അഭിപ്രായം…"
+audio: "/deewan/audio/2022-07-blog-post.mp3"
+audioDuration: 185
 wordCount: 311
 commentCount: 0
 ---
