@@ -7,6 +7,8 @@ slug: "2026/07/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/07/blog-post.html"
 cover: "/deewan/images/54b5078ca4.webp"
 excerpt: "പൗരാണിക കാലം മുതൽ മക്കയിലെ മസ്ജിദുൽ ഹറാമിൽ എത്തുന്ന തീർത്ഥാടകർക്ക് വിശുദ്ധമായ സംസം വെള്ളം സംഭരിക്കാനും വിതരണം ചെയ്യാനും ഉപയോഗിച്ചിരുന്ന സവിശേഷമായ മൺപാത്രങ്ങളാണ് ദൗറഖ് എന്ന് അറിയപ്പെടുന്നത്. ഇടുങ്ങിയ കഴുത്തും വീതിയുള്ള അടിഭാഗവുമുള്ള ഈ…"
+audio: "/deewan/audio/2026-07-blog-post.mp3"
+audioDuration: 173
 wordCount: 264
 commentCount: 0
 ---
