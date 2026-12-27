@@ -653,3 +653,8 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
   letter-spacing: normal !important;
 }
 .latin, .brand .latin { letter-spacing: .3em !important; }
+
+.bio { margin: 2rem 0 .5rem; max-width: 36rem; }
+.bio p { color: var(--ink-soft); margin: 0 0 1.05rem; font-size: 1.02rem; line-height: 1.95; }
+.bio p:last-child { margin-bottom: 0; }
+.bio a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
