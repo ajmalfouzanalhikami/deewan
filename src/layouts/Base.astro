@@ -51,7 +51,6 @@ const base = import.meta.env.BASE_URL;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#17396b" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} — RSS`} href={url('rss.xml')} />
     <link rel="manifest" href={url('manifest.webmanifest')} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('icon-192.png')} />
@@ -122,7 +121,6 @@ const base = import.meta.env.BASE_URL;
         </div>
         <div>
           <h4>എടുക്കാം</h4>
-          <a href={url('rss.xml')}>RSS ഫീഡ്</a>
           <a href={url('search/')}>തിരയുക</a>
           <a href={url('random/')}>യാദൃച്ഛികമായി ഒരു ലേഖനം</a>
           <a href={SITE.portfolio}>പോർട്ട്ഫോളിയോ</a>
