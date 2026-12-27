@@ -7,6 +7,8 @@ slug: "2022/09/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/09/blog-post.html"
 cover: "/deewan/images/bbdd4dd478.webp"
 excerpt: "ആദ്യം പ്രബോധകനെന്ന് പിന്നെ നവോത്ഥാന നായകനെന്ന് പിന്നെ ഈസാ നബിയെ പോലെയെന്ന് പിന്നെ ഈസാ നബി തന്നെയെന്ന് അവസാനം പ്രവാചകനാണെന്ന് പറഞ്ഞ് മിർസാ ഗുലാം അഹ്മദ് ഖാദിയാനി രംഗത്ത് വന്ന സമയം. ഇസ്‌ലാമിന്റെ അസ്തിവാരം മാന്തുന്ന നട്ടാൽ പൊടിക്കാത്ത ഈ നുണ…"
+audio: "/deewan/audio/2022-09-blog-post.mp3"
+audioDuration: 393
 wordCount: 604
 commentCount: 0
 ---
