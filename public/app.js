@@ -77,7 +77,8 @@
   if (opening) {
     var seen = false;
     try { seen = localStorage.getItem('deewan:opened') === '1'; } catch (e) {}
-    if (seen || prefs().motion === 'none') {
+    var small = window.matchMedia('(max-width: 860px)').matches;
+    if (seen || small || prefs().motion === 'none') {
       opening.remove();
     } else {
       opening.hidden = false;
@@ -94,9 +95,10 @@
       var skip = opening.querySelector('[data-skip-door]');
       if (btn) btn.addEventListener('click', close);
       if (skip) skip.addEventListener('click', close);
-      opening.addEventListener('click', function (e) { if (e.target === opening) close(); });
+      opening.addEventListener('pointerdown', close, { passive: true });
+      opening.addEventListener('click', close);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-      setTimeout(close, 6500);
+      setTimeout(close, 2200);
     }
   }
 
