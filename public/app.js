@@ -117,6 +117,18 @@
 
   var prose = document.querySelector('.prose');
   if (prose) {
+    // the cover is taken from the first image; don't show the same picture twice
+    var covEl = document.querySelector('.article-cover img');
+    var firstImg = prose.querySelector('img');
+    if (covEl && firstImg) {
+      var a = (covEl.getAttribute('src') || '').split('?')[0];
+      var b = (firstImg.getAttribute('src') || '').split('?')[0];
+      if (a && a === b) {
+        var wrapP = firstImg.closest('p');
+        firstImg.remove();
+        if (wrapP && !wrapP.textContent.trim() && !wrapP.querySelector('img')) wrapP.remove();
+      }
+    }
     // ornaments that draw themselves between sections
     var ornSvg = '<svg class="ornament" viewBox="0 0 120 26" aria-hidden="true">' +
       '<line x1="0" y1="13" x2="44" y2="13"/><line x1="76" y1="13" x2="120" y2="13"/>' +
