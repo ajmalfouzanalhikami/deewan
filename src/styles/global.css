@@ -586,7 +586,7 @@ h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 }
 .eyebrow { font-size: .82rem; }
 .article-meta { font-size: .84rem; }
-.brand span, .wordmark { letter-spacing: .18em; }
+.wordmark { letter-spacing: .18em; }
 
 /* Content images: one shape, full column, own line; captions sit under their image. */
 .prose img, .prose .post-img {
