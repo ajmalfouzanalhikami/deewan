@@ -60,13 +60,47 @@ const label = seconds ? `${Math.round(seconds / 60)} മിനിറ്റ്` :
       time.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
     });
     audio.addEventListener('ended', () => { fill.style.width = '0%'; time.textContent = fmt(audio.duration); });
-    const seek = (e: MouseEvent) => {
+    let dragging = false;
+    let wasPlaying = false;
+    const posOf = (clientX: number) => {
       const r = track.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      return Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    };
+    const showAt = (p: number) => {
+      fill.style.width = p * 100 + '%';
+      if (isFinite(audio.duration)) time.textContent = `${fmt(p * audio.duration)} / ${fmt(audio.duration)}`;
+    };
+    const seek = (e: MouseEvent) => {
       load();
+      const p = posOf(e.clientX);
       if (isFinite(audio.duration)) audio.currentTime = p * audio.duration;
+      showAt(p);
     };
     track.addEventListener('click', seek);
+    track.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      load();
+      dragging = true;
+      wasPlaying = !audio.paused;
+      audio.pause();
+      track.setPointerCapture(e.pointerId);
+      showAt(posOf(e.clientX));
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      showAt(posOf(e.clientX));
+    });
+    const endDrag = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      const p = posOf(e.clientX);
+      if (isFinite(audio.duration)) audio.currentTime = p * audio.duration;
+      showAt(p);
+      if (wasPlaying) audio.play().catch(() => {});
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('touchmove', (e) => { if (dragging) e.preventDefault(); }, { passive: false });
     track.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
@@ -103,7 +137,7 @@ const label = seconds ? `${Math.round(seconds / 60)} മിനിറ്റ്` :
   .vp-top { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: var(--ink-soft, #555); margin-bottom: .3rem; }
   .vp-title { font-weight: 600; letter-spacing: .01em; }
   .vp-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .vp-track { position: relative; height: 4px; border-radius: 4px; background: var(--line, rgba(0,0,0,.14)); cursor: pointer; }
+  .vp-track { position: relative; height: 4px; touch-action: none; border-radius: 4px; background: var(--line, rgba(0,0,0,.14)); cursor: pointer; padding-block: 10px; background-clip: content-box; }
   .vp-track i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; background: var(--terra, #9c5a3c); }
   .vp-rate {
     flex: none; min-width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
