@@ -320,6 +320,20 @@ def import_post(slug, entry):
     excerpt = (cut[:sp] if sp > 150 else cut).strip().rstrip(',.;:·—-') + '…'
     title = entry['title']['$t'].strip()
     labels = [c['term'] for c in entry.get('category', [])]
+    # keep the site's own taxonomy: a re-synced post must not lose its section
+    try:
+        tx = json.load(open(os.path.join(os.path.dirname(POSTS), 'data', 'taxonomy.json'), encoding='utf-8'))
+        sec = {x['id']: x['name'] for x in tx['sections']}
+        if slug in tx['posts']:
+            sid, tlabs = tx['posts'][slug]
+            merged = [sec[sid]] + [l for l in tlabs if l != sec[sid]]
+            seen = []
+            for l in merged:
+                if l not in seen:
+                    seen.append(l)
+            labels = seen
+    except Exception:
+        pass
     comments = int(entry.get('thr$total', {}).get('$t', 0) or 0)
     fm = {
         'title': title,
@@ -341,6 +355,14 @@ def import_post(slug, entry):
         lines.append(f'{k}: {json.dumps(fm[k], ensure_ascii=False)}')
     for k in ('wordCount', 'commentCount'):
         lines.append(f'{k}: {fm[k]}')
+    # carry over fields the sync does not own (narration, scheduling)
+    old = path if os.path.exists(path) else None
+    if old:
+        prev = open(old, encoding='utf-8').read()
+        for key in ('audio', 'audioDuration', 'draft', 'publishAt'):
+            m = re.search(r'^%s:.*$' % key, prev, re.M)
+            if m:
+                lines.insert(len(lines) - 1, m.group(0))
     lines.append('---')
     path = os.path.join(POSTS, slug.replace('/', '-') + '.md')
     content = '\n'.join(lines) + '\n' + body + '\n'
