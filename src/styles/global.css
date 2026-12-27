@@ -220,6 +220,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0; }
 .card.accent { background: linear-gradient(160deg, color-mix(in srgb, var(--cobalt) 12%, var(--paper)), var(--paper)); }
 .card.tilebg { background-image: var(--tile); background-size: 88px; background-blend-mode: soft-light; }
 
+/* ============ author block ============ */
+.portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.author-strip { display: flex; align-items: center; gap: 1rem; padding: 1.6rem 0 .4rem; }
+.portrait-sm { width: 64px; height: 64px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 auto; }
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr !important; }
+  .about-grid .portrait { max-width: 180px; margin-bottom: 1.2rem; }
+  .portrait-sm { width: 54px; height: 54px; }
+}
+
 /* ============ bookshelf ============ */
 .shelf-section { padding: 2.5rem 0 3.5rem; }
 .shelf {

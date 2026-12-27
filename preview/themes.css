@@ -1,0 +1,104 @@
+/* Ten theme directions for Deewan — preview only, not part of the site build. */
+
+/* 1. Warm Manuscript */
+html[data-theme='t1'] {
+  --cream: #f5ecdb; --paper: #fbf5e8; --ink: #3a2e22; --ink-soft: #6a5a45; --ink-faint: #97866d;
+  --line: #ddceb2; --cobalt: #8a5a2b; --cobalt-2: #a06f3c; --turq: #6d7a4b; --terra: #9a4a26; --gold: #b08b3e;
+  --font-body: 'Noto Serif Malayalam', serif;
+}
+html[data-theme='t1'] h1, html[data-theme='t1'] h2 { letter-spacing: -.01em; }
+
+/* 2. Deep Green on Cream */
+html[data-theme='t2'] {
+  --cream: #f6f4e8; --paper: #fdfcf4; --ink: #1f2b22; --ink-soft: #4a5a4c; --ink-faint: #7c8a7d;
+  --line: #d5d8c6; --cobalt: #1d5136; --cobalt-2: #2a6b48; --turq: #357a5b; --terra: #9a5a2a; --gold: #a98b3f;
+}
+html[data-theme='t2'] h1 { letter-spacing: -.015em; }
+
+/* 3. Midnight Navy & Gold */
+html[data-theme='t3'] {
+  --cream: #0c1a2b; --paper: #112338; --ink: #f2e9d3; --ink-soft: #c4cdd6; --ink-faint: #8fa0b2;
+  --line: #22405c; --cobalt: #d9b862; --cobalt-2: #e8cd8b; --turq: #6fb3b8; --terra: #d98f63; --gold: #d9b862;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 20px 44px -22px rgba(0,0,0,.85);
+}
+html[data-theme='t3'] h1, html[data-theme='t3'] h2 { color: #f2e9d3; letter-spacing: -.01em; }
+html[data-theme='t3'] .eyebrow { color: var(--gold); }
+
+/* 4. Ivory & Terracotta */
+html[data-theme='t4'] {
+  --cream: #fbf6ef; --paper: #ffffff; --ink: #2a2320; --ink-soft: #5e4f47; --ink-faint: #94837a;
+  --line: #e6d9cd; --cobalt: #a84a2a; --cobalt-2: #c2603c; --turq: #7d6a4f; --terra: #a84a2a; --gold: #b98a4a;
+}
+html[data-theme='t4'] h1 { letter-spacing: -.02em; }
+
+/* 5. Stone & Charcoal */
+html[data-theme='t5'] {
+  --cream: #eeebe4; --paper: #f7f5f0; --ink: #26282a; --ink-soft: #55585a; --ink-faint: #8b8d8c;
+  --line: #d6d3ca; --cobalt: #4b5450; --cobalt-2: #667069; --turq: #7c8378; --terra: #8a6a52; --gold: #8d8571;
+  --radius: 0px;
+}
+html[data-theme='t5'] h1 { letter-spacing: -.02em; font-weight: 700; }
+html[data-theme='t5'] .paper { border-color: #cfcbc1; }
+
+/* 6. Sage & Bone */
+html[data-theme='t6'] {
+  --cream: #f2f2e9; --paper: #fbfbf4; --ink: #2c352e; --ink-soft: #56645a; --ink-faint: #869184;
+  --line: #d3d8c9; --cobalt: #6d8464; --cobalt-2: #849b78; --turq: #7e9a86; --terra: #9a7a5c; --gold: #a3a06b;
+}
+html[data-theme='t6'] h1 { letter-spacing: -.01em; }
+
+/* 7. Black on White, Vermilion */
+html[data-theme='t7'] {
+  --cream: #ffffff; --paper: #ffffff; --ink: #111111; --ink-soft: #3d3d3d; --ink-faint: #8a8a8a;
+  --line: #e2e2e2; --cobalt: #c8321e; --cobalt-2: #e04a33; --turq: #111111; --terra: #c8321e; --gold: #c8321e;
+  --radius: 0px;
+}
+html[data-theme='t7'] h1, html[data-theme='t7'] h2 { font-family: 'Manjari', sans-serif; font-weight: 700; letter-spacing: -.015em; }
+html[data-theme='t7'] .eyebrow { color: #111; letter-spacing: .28em; }
+html[data-theme='t7'] .paper { box-shadow: none; border: 0; }
+html[data-theme='t7'] .paper::before, html[data-theme='t7'] .paper::after { display: none; }
+
+/* 8. Parchment & Border */
+html[data-theme='t8'] {
+  --cream: #f1e6cd; --paper: #f8f0da; --ink: #33291d; --ink-soft: #61543f; --ink-faint: #8e7f64;
+  --line: #d3c2a0; --cobalt: #6f5327; --cobalt-2: #8a6a35; --turq: #6b7050; --terra: #95502b; --gold: #a9853c;
+}
+html[data-theme='t8'] .paper { border: 2px solid var(--line); outline: 1px solid var(--gold); outline-offset: 5px; }
+html[data-theme='t8'] h1 { letter-spacing: -.005em; }
+
+/* 9. Modern Editorial */
+html[data-theme='t9'] {
+  --cream: #fcfcfa; --paper: #ffffff; --ink: #14161a; --ink-soft: #4a4f57; --ink-faint: #8b9099;
+  --line: #e6e7e4; --cobalt: #1f4e5f; --cobalt-2: #2b6b80; --turq: #1f4e5f; --terra: #9a4a2a; --gold: #1f4e5f;
+  --radius: 0px;
+}
+html[data-theme='t9'] h1 { font-family: 'Manjari', sans-serif; font-weight: 700; font-size: clamp(2.1rem, 5.4vw, 3.6rem); letter-spacing: -.02em; line-height: 1.22; }
+html[data-theme='t9'] .paper { box-shadow: none; border: 0; }
+html[data-theme='t9'] .paper::before, html[data-theme='t9'] .paper::after { display: none; }
+
+/* 10. Soft Dawn */
+html[data-theme='t10'] {
+  --cream: #fbf2ee; --paper: #fffaf7; --ink: #332a2a; --ink-soft: #655354; --ink-faint: #9b8687;
+  --line: #ecdbd4; --cobalt: #a4625c; --cobalt-2: #bd7d75; --turq: #8d7a72; --terra: #b5766a; --gold: #c1977f;
+}
+html[data-theme='t10'] h1 { letter-spacing: -.015em; }
+
+/* typographic character, so the ten differ in more than colour */
+html[data-theme='t1'] .eyebrow { letter-spacing: .3em; color: #8a6a3f; }
+html[data-theme='t1'] h1 { font-weight: 600; }
+html[data-theme='t2'] h1, html[data-theme='t2'] h2 { font-weight: 700; letter-spacing: -.02em; }
+html[data-theme='t2'] .paper { box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(31,81,54,.5); }
+html[data-theme='t3'] .paper { background: #0f2033; border-color: #23405a; }
+html[data-theme='t4'] h1 { font-weight: 600; }
+html[data-theme='t4'] .eyebrow { color: #a84a2a; }
+html[data-theme='t5'] h1, html[data-theme='t5'] h2, html[data-theme='t5'] .eyebrow { font-family: 'Manjari', sans-serif; }
+html[data-theme='t5'] .eyebrow { letter-spacing: .34em; }
+html[data-theme='t6'] h1 { letter-spacing: .01em; font-weight: 500; }
+html[data-theme='t6'] .eyebrow { letter-spacing: .26em; }
+html[data-theme='t7'] .dropcap, html[data-theme='t7'] .prose blockquote { color: #111; }
+html[data-theme='t8'] h1 { font-weight: 600; }
+html[data-theme='t8'] .eyebrow { letter-spacing: .3em; }
+html[data-theme='t9'] .eyebrow { font-family: 'Manjari', sans-serif; letter-spacing: .3em; color: #1f4e5f; }
+html[data-theme='t9'] .article-head h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+html[data-theme='t10'] h1 { font-weight: 500; letter-spacing: -.005em; }
+html[data-theme='t10'] .paper { background: #fffaf7; }
