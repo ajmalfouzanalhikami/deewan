@@ -7,6 +7,8 @@ slug: "2021/05/ksrtc-helpline"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2021/05/ksrtc-helpline.html"
 cover: "/deewan/images/181de5b100.webp"
 excerpt: "മാന്യ യാത്രക്കാരെ ,കോവിഡ് 19 മഹാമാരി കാലത്ത് ബസുകൾ ഓടുന്നുണ്ടോ എന്നറിയാൻ KSRTC യുടെ താഴെപ്പറയുന്ന ഫോൺ നമ്പറുകളിൽ വിളിച്ചിട്ട് യാത്ര ചെയ്യുക. 1 അടൂർ - 04734-224764 2 ആലപ്പുഴ - 0477-2252501 3 ആലുവ - 0484-2624242 4 ആനയറ - 0471-2743400 5…"
+audio: "/deewan/audio/2021-05-ksrtc-helpline.mp3"
+audioDuration: 682
 wordCount: 394
 commentCount: 0
 ---

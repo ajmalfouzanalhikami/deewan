@@ -7,6 +7,8 @@ slug: "2022/02/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/02/blog-post.html"
 cover: "/deewan/images/ce9cd6357b.webp"
 excerpt: "നല്ല മലയാളം ഉത്തരങ്ങൾ എഴുതാൻ താഴെ കമന്റ് ഓപ്ഷൻ ഉപയോഗിക്കാം. 😉 ശരിയായ രൂപം എഴുതുക 1. ഉച്ചിഷ്ഠം 2. കടംകഥ 3. ഉടമസ്തൻ 4. ഗൃഹസ്തൻ 5. അസ്ഥികൂടം താഴെ കൊടുത്തിട്ടുള്ള വാക്യങ്ങളിലെല്ലാം കൂടി 39 തെറ്റുകളുണ്ട് , കണ്ടെത്തി അടിവരയിടുക സര്‍ദാര്‍ജി …"
+audio: "/deewan/audio/2022-02-blog-post.mp3"
+audioDuration: 271
 wordCount: 378
 commentCount: 1
 ---
