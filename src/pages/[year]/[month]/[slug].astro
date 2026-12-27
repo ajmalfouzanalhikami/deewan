@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '../../../lib/site';
 import { allPosts, render } from '../../../lib/posts';
 import commentsData from '../../../data/comments.json';
+import VoicePlayer from '../../../components/VoicePlayer.astro';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -63,15 +64,16 @@ const jsonld = {
           <span>{d.wordCount.toLocaleString('en-IN')} വാക്കുകൾ</span>
           {d.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
         </div>
+        {d.audio && <VoicePlayer src={d.audio} seconds={d.audioDuration} />}
         <div class="article-tools">
           <button class="tool" type="button" data-focus-btn aria-pressed="false" title="ശ്രദ്ധാകേന്ദ്രീകരണ മോഡ്">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
             <span>ശ്രദ്ധ</span>
           </button>
-          <button class="tool" type="button" data-listen aria-pressed="false" title="വായിച്ചു കേൾക്കുക">
+          {!d.audio && <button class="tool" type="button" data-listen aria-pressed="false" title="വായിച്ചു കേൾക്കുക">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10H4z"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"></path></svg>
             <span>കേൾക്കുക</span>
-          </button>
+          </button>}
           <button class="tool" type="button" data-ambient aria-pressed="false" title="പശ്ചാത്തല ശബ്ദം">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg>
             <span>ശബ്ദം</span>
