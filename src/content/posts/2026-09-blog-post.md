@@ -7,6 +7,8 @@ slug: "2026/09/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/09/blog-post.html"
 cover: "/deewan/images/325f9cc9e1.webp"
 excerpt: "ചുട്ടുപൊള്ളുന്ന മണൽപ്പരപ്പിലൂടെ നടന്നുനീങ്ങവെ, വഴിയോരത്തുനിന്ന് ഉയർന്നുകേട്ട ഒരു വിലാപം മഹാനായ ഇബ്നുൽ ജൗസിയുടെ കാതുകളിൽ പതിച്ചു. ഐസുകട്ടകൾ വിൽക്കുന്ന ഒരു പാവം കച്ചവടക്കാരന്റെതായിരുന്നു ആ ശബ്ദം: \" തന്റെ സർവ്വ മൂലധനവും കൺമുന്നിൽ…"
+audio: "/deewan/audio/2026-09-blog-post.mp3"
+audioDuration: 101
 wordCount: 147
 commentCount: 0
 ---

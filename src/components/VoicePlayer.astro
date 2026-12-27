@@ -4,13 +4,13 @@ const { src, seconds = 0 } = Astro.props;
 const label = seconds ? `${Math.round(seconds / 60)} മിനിറ്റ്` : '';
 ---
 <div class="voice" data-voice-player data-src={src}>
-  <button class="vp-play" type="button" data-vp-play aria-label="വായിച്ചു കേൾക്കുക" aria-pressed="false">
+  <button class="vp-play" type="button" data-vp-play aria-label="കേൾക്കുക" aria-pressed="false">
     <svg class="vp-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>
     <svg class="vp-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"></path></svg>
   </button>
   <div class="vp-body">
     <div class="vp-top">
-      <span class="vp-title">ശബ്ദത്തിൽ കേൾക്കാം</span>
+      <span class="vp-title">കേൾക്കുക</span>
       <span class="vp-time" data-vp-time>{label}</span>
     </div>
     <div class="vp-track" data-vp-track role="slider" tabindex="0" aria-label="സ്ഥാനം" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">

@@ -7,6 +7,8 @@ slug: "2022/01/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/01/blog-post.html"
 cover: ""
 excerpt: "محمد س الرسول صلى الله عليه وسلم…"
+audio: "/deewan/audio/2022-01-blog-post.mp3"
+audioDuration: 4
 wordCount: 7
 commentCount: 0
 ---

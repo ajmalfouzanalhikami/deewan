@@ -551,3 +551,31 @@ input[type='range'] { width: 100%; accent-color: var(--cobalt); }
   * { animation-duration: .001s !important; transition-duration: .001s !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ============ പേപ്പർ കറുപ്പ് — the chosen look (theme 12) ============ */
+:root {
+  --cream: #f7f6f3;
+  --paper: #ffffff;
+  --ink: #0b0b0c;
+  --ink-soft: #3d3d40;
+  --ink-faint: #82828a;
+  --line: #dcdad4;
+  --cobalt: #6d1b1b;
+  --cobalt-2: #8a2626;
+  --turq: #6d1b1b;
+  --terra: #6d1b1b;
+  --gold: #6d1b1b;
+  --radius: 0px;
+  --shadow: none;
+}
+h1, h2 { font-family: 'Manjari', 'Noto Serif Malayalam', sans-serif; }
+h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.article-head h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.article-head { border-bottom: 3px solid var(--ink); padding-bottom: 1.4rem; }
+.eyebrow { font-family: 'Manjari', sans-serif; font-weight: 700; letter-spacing: .34em; color: var(--cobalt); }
+.article-meta { letter-spacing: .06em; }
+.paper, .card, .post-card { box-shadow: none; }
+.paper { border: 0; }
+.paper::before, .paper::after { display: none; }
+.btn, .tag, .tool, .card, .paper, .seg, input, select, textarea { border-radius: 0; }
+[data-theme='dark'] { --cobalt: #e06a6a; --cobalt-2: #f08a8a; --turq: #e06a6a; --terra: #e06a6a; --gold: #e06a6a; }

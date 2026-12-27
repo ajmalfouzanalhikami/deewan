@@ -7,6 +7,8 @@ slug: "2022/02/blog-post_6"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/02/blog-post_6.html"
 cover: ""
 excerpt: "ഖുർആൻ പാരായണം ചെയ്തു കൊണ്ടിരിക്കുമ്പോൾ ബാങ്ക് വിളിക്കുകയാണെങ്കിൽ നീ ഖുർആൻ പാരായണം നിർത്തി ബാങ്കിനുള്ള മറുപടി കൊടുക്കുകയാണ് വേണ്ടത്. - ശൈഖ് മുഹമ്മദ്‌ ബ്നു സ്വാലിഹ് അൽഉസൈമീൻ (റഹി) (ഫതാവാ നൂറുൻ അലദ്ദർബ്ബ് ഭാഗം 4 പേജ്…"
+audio: "/deewan/audio/2022-02-blog-post_6.mp3"
+audioDuration: 16
 wordCount: 28
 commentCount: 0
 ---
