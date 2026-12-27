@@ -16,6 +16,8 @@ const posts = defineCollection({
     commentCount: z.number().default(0),
     draft: z.boolean().default(false),
     publishAt: z.string().optional(),
+    audio: z.string().optional(),
+    audioDuration: z.number().optional(),
   }),
 });
 
