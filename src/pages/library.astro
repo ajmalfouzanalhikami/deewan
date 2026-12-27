@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, mlDate, displayTitle, labelSlug } from '../lib/site';
+import { allPosts, labelCounts } from '../lib/posts';
+import seriesData from '../data/series.json';
+
+const posts = await allPosts();
+const labels = labelCounts(posts);
+const series = Object.entries(seriesData as Record<string, any>);
+const bySlug = new Map(posts.map((p) => [p.data.slug, p]));
+const longest = [...posts].sort((a, b) => b.data.wordCount - a.data.wordCount).slice(0, 5);
+---
+<Base title="ശേഖരം" description="ദീവാനിലെ പരമ്പരകൾ, വിഷയങ്ങൾ, ദീർഘലേഖനങ്ങൾ.">
+  <div class="wrap" style="padding:2.4rem 0 1rem">
+    <div class="eyebrow">ശേഖരം</div>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.6rem);margin:.4rem 0 .6rem">പരമ്പരകളും അലമാരയും</h1>
+    <p class="ui" style="color:var(--ink-soft);font-size:.95rem">പരമ്പരകൾ ക്രമത്തിൽ വായിക്കാൻ ഇവിടെ നിന്ന് തുടങ്ങാം.</p>
+  </div>
+
+  <section class="wrap" style="padding-bottom:1rem">
+    {series.map(([key, s]) => (
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="eyebrow">പരമ്പര · {s.parts.length} ഭാഗങ്ങൾ</div>
+        <div class="title" style="font-size:1.25rem">{s.title}</div>
+        <div class="ui" style="font-size:.86rem;color:var(--ink-soft)">{s.note}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.4rem;margin-top:.8rem">
+          {s.parts.map((part: any, i: number) => (
+            <a href={url(`${part.slug}/`)} style="display:flex;gap:.6rem;align-items:baseline;padding:.4rem .5rem;border:1px solid var(--line);border-radius:2px;background:var(--cream)">
+              <span class="ui" style="font-size:.78rem;color:var(--cobalt);min-width:1.4rem">{i + 1}</span>
+              <span style="font-size:.92rem;line-height:1.45">{displayTitle(part.title, part.date)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="shelf-section wrap">
+    <div class="eyebrow">അലമാര</div>
+    <h2 style="font-size:1.4rem;margin:.4rem 0 1rem">വിഷയം തിരഞ്ഞെടുക്കൂ</h2>
+    <div class="label-list">
+      {labels.map(([label, count]) => (
+        <a class="label-pill" href={url(`labels/${encodeURIComponent(labelSlug(label))}/`)}>{label}<span>{count}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding:2rem 0 3.5rem">
+    <div class="eyebrow">ദീർഘലേഖനങ്ങൾ</div>
+    <div class="related-grid" style="margin-top:.8rem">
+      {longest.map((p) => (
+        <a class="card" href={url(`${p.data.slug}/`)}>
+          <div class="title" style="font-size:1rem">{displayTitle(p.data.title, p.data.date)}</div>
+          <div class="meta">{mlDate(p.data.date)} · {p.data.wordCount} വാക്കുകൾ</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

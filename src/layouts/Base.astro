@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import { url, SITE } from '../lib/site';
+import Settings from '../components/Settings.astro';
+import Opening from '../components/Opening.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  noindex?: boolean;
+  jsonld?: Record<string, unknown> | Record<string, unknown>[];
+  opening?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  image,
+  type = 'website',
+  noindex = false,
+  jsonld,
+  opening = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image || url('og-default.png'), Astro.site).href;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="ml" data-theme="light" data-font="serif" data-motion="full" data-mode="scroll">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#17396b" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} — RSS`} href={url('rss.xml')} />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('icon-192.png')} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var p = JSON.parse(localStorage.getItem('deewan:prefs') || '{}');
+          if (p.theme) d.dataset.theme = p.theme;
+          if (p.font) d.dataset.font = p.font;
+          if (p.motion) d.dataset.motion = p.motion;
+          if (p.mode) d.dataset.mode = p.mode;
+          if (p.size) d.style.setProperty('--fs', p.size + 'rem');
+          if (p.lh) d.style.setProperty('--lh', p.lh);
+          if (p.measure) d.style.setProperty('--measure', p.measure + 'rem');
+        } catch (e) {}
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('deewan:prefs')) {
+          d.dataset.motion = 'none';
+        }
+      })();
+    </script>
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക് പോകുക</a>
+    {opening && <Opening />}
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={url('/')} aria-label="ദീവാൻ — ആദ്യ പേജ്">
+          <span>ദീവാൻ</span><span class="latin">Deewan</span>
+        </a>
+        <nav class="nav" aria-label="പ്രധാന മെനു">
+          <a class="hide-sm" href={url('archive/')}>ലേഖനങ്ങൾ</a>
+          <a class="hide-sm" href={url('library/')}>ശേഖരം</a>
+          <a class="hide-sm" href={url('labels/')}>വിഷയങ്ങൾ</a>
+          <a href={url('search/')} class="icon" aria-label="തിരയുക">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <span class="hide-sm">തിരയുക</span>
+          </a>
+          <a href={url('random/')} class="icon hide-sm" aria-label="യാദൃച്ഛിക ലേഖനം">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h4l8 12h4M4 18h4l3-4.5M14.5 9 16 6h4"></path><path d="m18 3 3 3-3 3M18 15l3 3-3 3"></path></svg>
+          </a>
+          <button type="button" data-open-settings class="icon" aria-label="വായനാ സജ്ജീകരണങ്ങൾ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div>
+          <div class="brand" style="font-size:1.5rem"><span>ദീവാൻ</span></div>
+          <p class="colophon" style="margin-top:.6rem;max-width:26rem">
+            {SITE.author} എഴുതുന്ന കുറിപ്പുകൾ, ലേഖനങ്ങൾ, യാത്രകൾ, വായനകൾ.
+            2021 മേയ് മുതൽ. പഴയ ബ്ലോഗ്: <a href={SITE.blogger} style="display:inline">deewanbyfouzan.blogspot.com</a>.
+          </p>
+        </div>
+        <div>
+          <h4>കണ്ണികൾ</h4>
+          <a href={url('archive/')}>എല്ലാ ലേഖനങ്ങളും</a>
+          <a href={url('library/')}>ശേഖരവും പരമ്പരകളും</a>
+          <a href={url('labels/')}>വിഷയങ്ങൾ</a>
+          <a href={url('about/')}>എഴുത്തുകാരൻ</a>
+          <a href={url('studio/')}>എഴുത്തുമുറി</a>
+        </div>
+        <div>
+          <h4>എടുക്കാം</h4>
+          <a href={url('rss.xml')}>RSS ഫീഡ്</a>
+          <a href={url('search/')}>തിരയുക</a>
+          <a href={url('random/')}>യാദൃച്ഛികമായി ഒരു ലേഖനം</a>
+          <a href={SITE.portfolio}>പോർട്ട്ഫോളിയോ</a>
+        </div>
+      </div>
+    </footer>
+    <Settings />
+    <script src={url('app.js')} defer></script>
+  </body>
+</html>

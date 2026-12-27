@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="വഴി തെറ്റി" description="ഈ പേജ് കണ്ടെത്തിയില്ല." noindex={true}>
+  <div class="wrap-narrow game" data-game>
+    <div class="eyebrow">404</div>
+    <h1 style="font-size:clamp(1.8rem,5vw,2.8rem);margin:.4rem 0 .6rem">ഈ വഴി ഇവിടെ ഇല്ല</h1>
+    <p style="color:var(--ink-soft)">അക്ഷരങ്ങൾ കൊണ്ട് ഒരു വാക്ക് കൂട്ടിച്ചേർക്കൂ:</p>
+    <div class="slots" data-slots></div>
+    <div class="letters" data-pool></div>
+    <p class="ui" data-msg style="min-height:1.6rem;color:var(--cobalt)"></p>
+    <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem">
+      <button class="btn" type="button" data-reset>വീണ്ടും</button>
+      <a class="btn btn-primary" href={url('/')}>ആദ്യ പേജിലേക്ക്</a>
+    </div>
+  </div>
+</Base>

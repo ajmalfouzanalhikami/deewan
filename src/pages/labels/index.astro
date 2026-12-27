@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, labelSlug } from '../../lib/site';
+import { allPosts, labelCounts } from '../../lib/posts';
+const posts = await allPosts();
+const labels = labelCounts(posts);
+---
+<Base title="വിഷയങ്ങൾ" description="ദീവാനിലെ വിഷയങ്ങൾ.">
+  <div class="wrap-narrow" style="padding:2.4rem 0 3rem">
+    <div class="eyebrow">വിഷയങ്ങൾ</div>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.6rem);margin:.4rem 0 .8rem">എഴുത്തിന്റെ വഴികൾ</h1>
+    <div class="label-list">
+      {labels.map(([label, count]) => (
+        <a class="label-pill" href={url(`labels/${encodeURIComponent(labelSlug(label))}/`)}>{label}<span>{count}</span></a>
+      ))}
+    </div>
+    <p class="ui" style="font-size:.82rem;color:var(--ink-faint);margin-top:1.6rem">
+      പഴയ ബ്ലോഗിൽ {labels.length} വിഷയങ്ങൾ. ലേബൽ ഇടാത്ത ലേഖനങ്ങൾ കാലരേഖയിൽ കാണാം.
+    </p>
+  </div>
+</Base>

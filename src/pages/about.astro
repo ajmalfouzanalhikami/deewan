@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, SITE } from '../lib/site';
+import { allPosts, labelCounts, byYear } from '../lib/posts';
+const posts = await allPosts();
+const labels = labelCounts(posts);
+const years = byYear(posts);
+const words = posts.reduce((s, p) => s + p.data.wordCount, 0);
+---
+<Base title="എഴുത്തുകാരൻ" description="അജ്മൽ ഫൗസാൻ അൽഹികമി — ദീവാൻ ബ്ലോഗിന്റെ എഴുത്തുകാരൻ.">
+  <div class="wrap-narrow" style="padding:2.6rem 0 4rem">
+    <div class="eyebrow">എഴുത്തുകാരൻ</div>
+    <h1 style="font-size:clamp(1.9rem,4.4vw,2.8rem);margin:.4rem 0 .8rem">അജ്മൽ ഫൗസാൻ അൽഹികമി</h1>
+    <p style="color:var(--ink-soft);max-width:38rem">
+      ദീവാൻ 2021 മേയ് മുതൽ എഴുതുന്ന കുറിപ്പുകളുടെയും ലേഖനങ്ങളുടെയും വീടാണ്.
+      ചരിത്രം, വായന, യാത്ര, ആത്മസംസ്കരണം, പണ്ഡിതരുടെ ജീവിതം — ഇവയാണ് ഇവിടെ കൂടുതലും.
+    </p>
+
+    <div class="rule-orn"><span>❋</span></div>
+
+    <div class="stat-row">
+      <div class="stat"><b>{posts.length}</b><span>ലേഖനങ്ങൾ</span></div>
+      <div class="stat"><b>{years.length}</b><span>വർഷങ്ങൾ</span></div>
+      <div class="stat"><b>{labels.length}</b><span>വിഷയങ്ങൾ</span></div>
+      <div class="stat"><b>{words.toLocaleString('en-IN')}</b><span>വാക്കുകൾ</span></div>
+    </div>
+
+    <h2 style="font-size:1.2rem;margin:2.4rem 0 .6rem">കണ്ണികൾ</h2>
+    <div class="label-list">
+      <a class="label-pill" href={SITE.blogger}>പഴയ ബ്ലോഗ്</a>
+      <a class="label-pill" href={SITE.portfolio}>പോർട്ട്ഫോളിയോ</a>
+      <a class="label-pill" href={url('rss.xml')}>RSS</a>
+    </div>
+
+    <div class="notice" style="margin-top:2rem">
+      ഈ പേജിൽ എഴുത്തുകാരന്റെ ഫോട്ടോയും പൂർണ്ണ പരിചയവും ചേർക്കേണ്ടതുണ്ട്. അദ്ദേഹത്തിന്റെ
+      സ്വന്തം വാക്കുകളിൽ ഉള്ള ഒരു ചെറിയ പരിചയം ലഭിച്ചാൽ ഇവിടെ ചേർക്കാം.
+    </div>
+  </div>
+</Base>

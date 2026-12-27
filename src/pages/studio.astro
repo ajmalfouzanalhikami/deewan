@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="എഴുത്തുമുറി" description="ഫോണിൽ നിന്ന് എഴുതി നേരിട്ട് പ്രസിദ്ധീകരിക്കാനുള്ള മുറി." noindex={true}>
+  <div class="studio" data-studio>
+    <div class="eyebrow">എഴുത്തുമുറി</div>
+    <h1 style="font-size:clamp(1.6rem,3.6vw,2.2rem);margin:.4rem 0 .4rem">ഫോണിൽ നിന്ന് എഴുതാം</h1>
+    <p class="ui" style="font-size:.9rem;color:var(--ink-soft);max-width:44rem">
+      എഴുത്ത് ഇവിടെ നടക്കുന്നു; സൂക്ഷിക്കുന്നത് നിങ്ങളുടെ ഉപകരണത്തിൽ. പ്രസിദ്ധീകരിക്കുമ്പോൾ
+      GitHub ടോക്കൺ ഉപയോഗിച്ച് നേരിട്ട് റിപ്പോയിലേക്ക് പോകും. ടോക്കൺ ഈ ഉപകരണത്തിൽ മാത്രം
+      സൂക്ഷിക്കുന്നു, ഒരു സെർവറിലേക്കും അയക്കുന്നില്ല.
+    </p>
+
+    <div class="row" style="margin-top:1.2rem">
+      <label>GitHub ടോക്കൺ (fine-grained, Contents: read &amp; write)
+        <input type="password" data-token autocomplete="off" placeholder="github_pat_..." />
+      </label>
+      <label>&nbsp;
+        <button class="btn" type="button" data-load>നിലവിലുള്ള ലേഖനങ്ങൾ കാണുക</button>
+        <select data-posts style="margin-top:.5rem"><option value="">—</option></select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>തലക്കെട്ട്<input type="text" data-title /></label>
+      <label>വിലാസം (slug)<input type="text" data-slug placeholder="2027/01/ente-lekhanam" /></label>
+    </div>
+    <div class="row">
+      <label>വിഷയങ്ങൾ (കോമ കൊണ്ട് വേർതിരിക്കുക)<input type="text" data-labels /></label>
+      <label>പ്രസിദ്ധീകരണ സമയം (ഒഴിച്ചാൽ ഇപ്പോൾ)<input type="datetime-local" data-when /></label>
+    </div>
+    <label style="display:block;margin-bottom:.8rem">കവർ ചിത്രം (പാത)<input type="text" data-cover placeholder="/images/....webp" /></label>
+
+    <label style="display:block">ഉള്ളടക്കം (Markdown)
+      <textarea data-body placeholder="ഇവിടെ എഴുതൂ…"></textarea>
+    </label>
+
+    <div style="display:flex;gap:.6rem;margin:1rem 0;flex-wrap:wrap">
+      <button class="btn btn-primary" type="button" data-publish>GitHub-ലേക്ക് അയക്കുക</button>
+      <a class="btn" href={url('/')}>തിരികെ</a>
+      <span class="ui" data-status style="font-size:.84rem;color:var(--ink-soft);align-self:center"></span>
+    </div>
+
+    <div class="eyebrow" style="margin-top:1.4rem">കണ്ണോട്ടം</div>
+    <div class="preview" data-preview></div>
+
+    <div class="notice" style="margin-top:1.4rem">
+      ഷെഡ്യൂൾ ചെയ്ത ലേഖനങ്ങൾ അടുത്ത ബിൽഡിൽ (ഓരോ ആറു മണിക്കൂറിലും GitHub Actions) തനിയെ പ്രസിദ്ധീകരിക്കും.
+      ചിത്രങ്ങൾ ഇപ്പോൾ <code>public/images</code>-ൽ കൈകൊണ്ട് ചേർക്കണം.
+    </div>
+  </div>
+</Base>

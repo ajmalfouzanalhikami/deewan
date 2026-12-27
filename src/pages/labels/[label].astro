@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, mlDate, displayTitle, labelSlug } from '../../lib/site';
+import { allPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const set = new Set<string>();
+  for (const p of posts) for (const l of p.data.labels) set.add(l);
+  return [...set].map((label) => ({ params: { label: labelSlug(label) }, props: { label } }));
+}
+
+const { label } = Astro.props;
+const posts = (await allPosts()).filter((p) => p.data.labels.includes(label));
+---
+<Base title={label} description={`${label} — ${posts.length} ലേഖനങ്ങൾ`}>
+  <div class="wrap" style="padding:2.4rem 0 3rem">
+    <div class="eyebrow">വിഷയം</div>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.4rem);margin:.4rem 0 .6rem">{label}</h1>
+    <p class="ui" style="color:var(--ink-soft);font-size:.92rem">{posts.length} ലേഖനങ്ങൾ</p>
+    <div class="grid-posts" style="margin-top:1.4rem">
+      {posts.map((p) => (
+        <a class="card img" href={url(`${p.data.slug}/`)}>
+          {p.data.cover && <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          <div class="body">
+            <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
+            <div class="meta">{mlDate(p.data.date)}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

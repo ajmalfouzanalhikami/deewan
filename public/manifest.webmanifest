@@ -1,0 +1,17 @@
+{
+  "name": "ദീവാൻ — അജ്മൽ ഫൗസാൻ അൽഹികമി",
+  "short_name": "ദീവാൻ",
+  "description": "മലയാളം ലേഖനങ്ങൾ, കുറിപ്പുകൾ, യാത്രകൾ.",
+  "lang": "ml",
+  "dir": "ltr",
+  "start_url": "/deewan/",
+  "scope": "/deewan/",
+  "display": "standalone",
+  "background_color": "#f7f0e1",
+  "theme_color": "#17396b",
+  "icons": [
+    { "src": "/deewan/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/deewan/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/deewan/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

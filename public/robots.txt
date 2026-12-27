@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajmalfouzanalhikami.github.io/deewan/sitemap.xml

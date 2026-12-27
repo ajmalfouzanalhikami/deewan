@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, mlDate, displayTitle, SITE, plain, labelSlug } from '../lib/site';
+import { allPosts, labelCounts, byYear, meta } from '../lib/posts';
+import series from '../data/series.json';
+
+const posts = await allPosts();
+const labels = labelCounts(posts);
+const years = byYear(posts);
+const totalWords = posts.reduce((s, p) => s + p.data.wordCount, 0);
+
+const withCover = posts.filter((p) => p.data.cover);
+const featured = posts[0];
+const heroCover = featured.data.cover || withCover[0]?.data.cover || '';
+const latest = posts.slice(1, 5);
+const longform = [...posts].sort((a, b) => b.data.wordCount - a.data.wordCount).slice(0, 2);
+const seriesList = Object.entries(series as Record<string, any>);
+const vakkom = (series as any).vakkom;
+
+const stats = [
+  { n: String(posts.length), l: 'ലേഖനങ്ങൾ' },
+  { n: '2021–2026', l: 'കാലയളവ്' },
+  { n: String(labels.length), l: 'വിഷയങ്ങൾ' },
+  { n: totalWords.toLocaleString('en-IN'), l: 'വാക്കുകൾ' },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE.title,
+  description: SITE.description,
+  url: new URL(url('/'), Astro.site).href,
+  inLanguage: 'ml',
+  author: { '@type': 'Person', name: SITE.authorLatin, url: SITE.portfolio },
+  blogPost: posts.slice(0, 10).map((p) => ({
+    '@type': 'BlogPosting',
+    headline: displayTitle(p.data.title, p.data.date),
+    datePublished: p.data.date,
+    url: new URL(url(`${p.data.slug}/`), Astro.site).href,
+  })),
+};
+---
+<Base opening={true} jsonld={jsonld}>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">പുതിയത് · {mlDate(featured.data.date)}</div>
+        <h1><a href={url(`${featured.data.slug}/`)}>{displayTitle(featured.data.title, featured.data.date)}</a></h1>
+        <p class="lede">{plain(featured.data.excerpt, 220)}</p>
+        <div class="hero-meta">
+          <span>{meta(featured).minutes} മിനിറ്റ് വായന</span>
+          {featured.data.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
+          <a class="btn btn-primary" href={url(`${featured.data.slug}/`)} style="margin-inline-start:auto">വായിക്കൂ</a>
+        </div>
+      </div>
+      {heroCover && (
+        <a class="hero-cover" href={url(`${featured.data.slug}/`)} aria-hidden="true" tabindex="-1">
+          <img src={heroCover} alt="" width="1200" height="900" fetchpriority="high" />
+        </a>
+      )}
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule-orn"><span>❋</span></div></div>
+
+  <section class="wrap">
+    <div class="bento">
+      <article class="card c-4 reveal">
+        <div class="eyebrow">ഏറ്റവും പുതിയവ</div>
+        {latest.map((p) => (
+          <a href={url(`${p.data.slug}/`)} style="display:grid;grid-template-columns:5.4rem 1fr;gap:.8rem;padding:.55rem 0;border-bottom:1px dashed var(--line)">
+            <span class="ui" style="font-size:.76rem;color:var(--ink-faint)">{mlDate(p.data.date)}</span>
+            <span style="font-size:.98rem;line-height:1.5">{displayTitle(p.data.title, p.data.date)}</span>
+          </a>
+        ))}
+        <a class="ui" href={url('archive/')} style="font-size:.84rem;color:var(--cobalt);margin-top:.4rem">എല്ലാ ലേഖനങ്ങളും →</a>
+      </article>
+
+      <article class="card c-2 accent">
+        <div class="eyebrow">ഈ ദീവാനിൽ</div>
+        <div class="stat-row" style="grid-template-columns:1fr 1fr">
+          {stats.map((s) => (
+            <div class="stat"><b>{s.n}</b><span>{s.l}</span></div>
+          ))}
+        </div>
+      </article>
+
+      {longform.map((p) => (
+        <a class="card img c-3 reveal" href={url(`${p.data.slug}/`)}>
+          {p.data.cover && <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          <div class="body">
+            <div class="eyebrow">ദീർഘലേഖനം · {meta(p).minutes} മിനിറ്റ്</div>
+            <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
+            <p class="excerpt">{plain(p.data.excerpt, 130)}</p>
+            <div class="meta">{mlDate(p.data.date)}</div>
+          </div>
+        </a>
+      ))}
+
+      {vakkom && (
+        <article class="card c-6 tilebg reveal">
+          <div class="eyebrow">പരമ്പര · ക്രമത്തിൽ വായിക്കാം</div>
+          <div class="title" style="font-size:1.2rem">{vakkom.title}</div>
+          <div class="ui" style="font-size:.86rem;color:var(--ink-soft)">{vakkom.note}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem">
+            {vakkom.parts.map((part: any, i: number) => (
+              <a class="tag" href={url(`${part.slug}/`)}>{i + 1}</a>
+            ))}
+            <a class="tag" href={url('library/')}>പരമ്പരകൾ →</a>
+          </div>
+        </article>
+      )}
+    </div>
+  </section>
+
+  <section class="shelf-section wrap">
+    <div class="eyebrow">വിഷയങ്ങളുടെ അലമാര</div>
+    <h2 style="font-size:1.5rem;margin:.4rem 0 1rem">ഒരു പുസ്തകം വലിച്ചെടുക്കൂ</h2>
+    <div class="shelf" role="list">
+      {labels.map(([label, count], i) => (
+        <a class="book" role="listitem" href={url(`labels/${encodeURIComponent(labelSlug(label))}/`)} title={`${label} — ${count} ലേഖനങ്ങൾ`}>
+          <span class="pull">{count} ലേഖനങ്ങൾ</span>
+          <span class="spine"><span>{label}</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="shelf-hint">ഓരോ പുസ്തകവും ഒരു വിഷയമാണ്. എടുത്താൽ ആ വിഷയത്തിലെ എല്ലാ ലേഖനങ്ങളും തുറക്കും.</p>
+  </section>
+
+  <section class="timeline wrap">
+    <div class="eyebrow">കാലരേഖ</div>
+    <h2 style="font-size:1.5rem;margin:.4rem 0 1.2rem">2021 മുതൽ 2026 വരെ</h2>
+    {years.map(([y, list]) => (
+      <div class="tl-year">
+        <h3>{y}<small>{list.length} ലേഖനങ്ങൾ</small></h3>
+        <div class="tl-items">
+          {list.map((p) => (
+            <a class="tl-item" href={url(`${p.data.slug}/`)}>
+              <time>{mlDate(p.data.date)}</time>
+              <span class="t">{displayTitle(p.data.title, p.data.date)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap" style="padding-bottom:3rem">
+    <div class="eyebrow">ശേഖരത്തിൽ നിന്ന്</div>
+    <div class="grid-posts" style="margin-top:1rem">
+      {posts.slice(0, 9).map((p) => (
+        <a class="card img" href={url(`${p.data.slug}/`)}>
+          {p.data.cover && <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          <div class="body">
+            <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
+            <div class="meta">{mlDate(p.data.date)} · {meta(p).minutes} മിനിറ്റ്</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

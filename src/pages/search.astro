@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, mlDate } from '../lib/site';
+import { allPosts, labelCounts, byYear } from '../lib/posts';
+const posts = await allPosts();
+const labels = labelCounts(posts);
+const years = byYear(posts);
+---
+<Base title="തിരയുക" description="ദീവാനിലെ ലേഖനങ്ങളിൽ തിരയുക — മലയാളം വാക്കുകൾ കൊണ്ടും.">
+  <div class="wrap-narrow" style="padding:2.4rem 0 4rem">
+    <div class="eyebrow">തിരയുക</div>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.6rem);margin:.4rem 0 1rem">വാക്ക് കൊണ്ട് തിരയാം</h1>
+    <form class="search-box" data-search data-index={url('search-index.json')} role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" name="q" placeholder="ഉദാ: മദീന, വായന, ചരിത്രം" aria-label="തിരയാനുള്ള വാക്ക്" autocomplete="off" />
+    </form>
+    <p class="ui" style="font-size:.82rem;color:var(--ink-faint);margin:.6rem 0 1.2rem" data-count></p>
+
+    <div class="chips" aria-label="വിഷയം കൊണ്ട് അരിച്ചെടുക്കുക">
+      {labels.slice(0, 12).map(([l, c]) => (
+        <button class="tool" type="button" data-label={l} aria-pressed="false">{l} <span style="opacity:.6">{c}</span></button>
+      ))}
+    </div>
+    <div class="chips" aria-label="വർഷം കൊണ്ട് അരിച്ചെടുക്കുക">
+      {years.map(([y, list]) => (
+        <button class="tool" type="button" data-year={String(y)} aria-pressed="false">{y} <span style="opacity:.6">{list.length}</span></button>
+      ))}
+    </div>
+
+    <div class="results" data-results></div>
+    <noscript>
+      <div class="notice" style="margin-top:1.4rem">
+        തിരയൽ JavaScript ഇല്ലാതെ പ്രവർത്തിക്കില്ല. <a href={url('archive/')}>എല്ലാ ലേഖനങ്ങളുടെയും പട്ടിക</a> ഇവിടെയുണ്ട്.
+      </div>
+    </noscript>
+  </div>
+</Base>

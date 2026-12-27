@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+import { allPosts } from '../lib/posts';
+const posts = await allPosts();
+const slugs = posts.map((p) => url(`${p.data.slug}/`));
+---
+<Base title="യാദൃച്ഛികം" description="ദീവാനിൽ നിന്ന് ഒരു ലേഖനം." noindex={true}>
+  <div class="wrap-narrow" style="padding:3rem 0;text-align:center">
+    <div class="eyebrow">യാദൃച്ഛികം</div>
+    <h1 style="font-size:1.8rem;margin:.6rem 0 1rem">ഒരു ലേഖനം തുറക്കുന്നു…</h1>
+    <p class="ui" style="color:var(--ink-soft)">ഇവിടെ എത്തിയില്ലെങ്കിൽ <a href={url('archive/')} style="color:var(--cobalt)">എല്ലാ ലേഖനങ്ങളും</a> നോക്കൂ.</p>
+    <script is:inline define:vars={{ slugs }} type="application/json" id="slugs">{JSON.stringify(slugs)}</script>
+    <script is:inline>
+      (function () {
+        try {
+          var el = document.getElementById('slugs');
+          var list = JSON.parse(el.textContent);
+          var u = list[Math.floor(Math.random() * list.length)];
+          location.replace(u);
+        } catch (e) {}
+      })();
+    </script>
+  </div>
+</Base>

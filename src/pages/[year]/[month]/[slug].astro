@@ -1,0 +1,186 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '../../../lib/site';
+import { allPosts, render } from '../../../lib/posts';
+import commentsData from '../../../data/comments.json';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post) => {
+    const [y, m, ...rest] = post.data.slug.split('/');
+    return {
+      params: { year: y, month: m, slug: rest.join('/') },
+      props: { post, posts },
+    };
+  });
+}
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const title = displayTitle(d.title, d.date);
+const minutes = readingTime(d.wordCount);
+const idx = posts.findIndex((p) => p.data.slug === d.slug);
+const newer = idx > 0 ? posts[idx - 1] : null;
+const older = idx < posts.length - 1 ? posts[idx + 1] : null;
+
+const comments = ((commentsData as Record<string, any[]>)[d.slug] || []);
+const strip = (h: string) =>
+  h.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+
+const related = posts
+  .filter((p) => p.data.slug !== d.slug && p.data.labels.some((l) => d.labels.includes(l)))
+  .slice(0, 3);
+const fallbackRelated = posts.filter((p) => p.data.slug !== d.slug).slice(idx + 1, idx + 4);
+const rel = (related.length ? related : fallbackRelated).slice(0, 3);
+
+const canonical = new URL(url(`${d.slug}/`), Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished: d.date,
+  dateModified: d.updated || d.date,
+  inLanguage: 'ml',
+  image: d.cover ? new URL(d.cover, Astro.site).href : undefined,
+  author: { '@type': 'Person', name: SITE.authorLatin, url: SITE.portfolio },
+  publisher: { '@type': 'Person', name: SITE.authorLatin },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  articleSection: d.labels,
+  wordCount: d.wordCount,
+};
+---
+<Base title={title} description={plain(d.excerpt, 180)} image={url(`og/${d.slug.replace(/\//g, '-')}.jpg`)} type="article" jsonld={jsonld}>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <article data-slug={d.slug}>
+    <header class="article-head">
+      <div class="inner">
+        <div class="eyebrow">{mlDate(d.date)}</div>
+        <h1>{title}</h1>
+        <div class="article-meta">
+          <span>{minutes} മിനിറ്റ് വായന</span>
+          <span>·</span>
+          <span>{d.wordCount.toLocaleString('en-IN')} വാക്കുകൾ</span>
+          {d.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
+        </div>
+        <div class="article-tools">
+          <button class="tool" type="button" data-focus-btn aria-pressed="false" title="ശ്രദ്ധാകേന്ദ്രീകരണ മോഡ്">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+            <span>ശ്രദ്ധ</span>
+          </button>
+          <button class="tool" type="button" data-listen aria-pressed="false" title="വായിച്ചു കേൾക്കുക">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10H4z"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"></path></svg>
+            <span>കേൾക്കുക</span>
+          </button>
+          <button class="tool" type="button" data-ambient aria-pressed="false" title="പശ്ചാത്തല ശബ്ദം">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg>
+            <span>ശബ്ദം</span>
+          </button>
+          <button class="tool" type="button" data-open-settings title="വായനാ സജ്ജീകരണങ്ങൾ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+            <span>സജ്ജീകരണം</span>
+          </button>
+        </div>
+        <p class="ui" data-listen-note hidden style="font-size:.78rem;color:var(--terra);margin-top:.6rem">
+          ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം ലഭ്യമല്ല; ഉപകരണത്തിന്റെ ഡിഫോൾട്ട് ശബ്ദത്തിൽ വായിക്കും.
+        </p>
+      </div>
+      {d.cover && (
+        <div class="article-cover">
+          <img src={d.cover} alt="" width="1500" height="1000" fetchpriority="high" />
+        </div>
+      )}
+    </header>
+
+    <div class="paper">
+      <div class="prose"><Content /></div>
+    </div>
+
+    <div class="resume" data-resume hidden style="position:fixed;inset-inline:0;bottom:1rem;display:flex;justify-content:center;z-index:65">
+      <button class="btn btn-primary" type="button">വായന തുടരുക</button>
+    </div>
+
+    <div class="share-bar">
+      <span class="ui" style="font-size:.8rem;color:var(--ink-faint);align-self:center">പങ്കുവെക്കുക:</span>
+      <a class="tool" data-share="wa" href="#" rel="noopener"><span>WhatsApp</span></a>
+      <a class="tool" data-share="tg" href="#" rel="noopener"><span>Telegram</span></a>
+      <button class="tool" type="button" data-share="copy"><span>ലിങ്ക് പകർത്തുക</span></button>
+      <button class="tool" type="button" data-share="native"><span>മറ്റുള്ളവ</span></button>
+    </div>
+
+    <section class="related">
+      <div class="eyebrow">ബന്ധപ്പെട്ടത്</div>
+      <div class="related-grid" style="margin-top:.8rem">
+        {rel.map((p) => (
+          <a class="card" href={url(`${p.data.slug}/`)}>
+            <div class="title" style="font-size:.98rem">{displayTitle(p.data.title, p.data.date)}</div>
+            <div class="meta">{mlDate(p.data.date)}</div>
+          </a>
+        ))}
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;flex-wrap:wrap">
+        {older ? <a class="ui" style="font-size:.88rem;color:var(--cobalt)" href={url(`${older.data.slug}/`)}>← {displayTitle(older.data.title, older.data.date)}</a> : <span></span>}
+        {newer ? <a class="ui" style="font-size:.88rem;color:var(--cobalt);text-align:end" href={url(`${newer.data.slug}/`)}>{displayTitle(newer.data.title, newer.data.date)} →</a> : <span></span>}
+      </div>
+    </section>
+
+    <section class="comments">
+      <div class="eyebrow">പ്രതികരണങ്ങൾ</div>
+      <div class="reactions">
+        <button class="tool" type="button" data-react="like" aria-pressed="false">ഇഷ്ടപ്പെട്ടു</button>
+        <button class="tool" type="button" data-react="heart" aria-pressed="false">ഹൃദയം</button>
+        <button class="tool" type="button" data-react="think" aria-pressed="false">ചിന്തിപ്പിച്ചു</button>
+      </div>
+      <p class="ui" style="font-size:.76rem;color:var(--ink-faint);margin-top:-.6rem">
+        പ്രതികരണങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്നു; ഒരു സെർവറിലേക്കും പോകുന്നില്ല.
+      </p>
+
+      {comments.length > 0 ? (
+        <div style="margin-top:1.4rem">
+          {comments.map((c: any) => (
+            <div class="comment">
+              <div class="who">{c.author}</div>
+              <div class="when">{mlDate(c.date)}</div>
+              <div class="body" style="white-space:pre-line">{strip(c.body)}</div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="ui" style="font-size:.9rem;color:var(--ink-faint);margin-top:1.4rem">ഈ ലേഖനത്തിന് പഴയ ബ്ലോഗിൽ പ്രതികരണങ്ങളൊന്നും ഇല്ലായിരുന്നു.</p>
+      )}
+
+      <div class="notice" style="margin-top:1.4rem">
+        <strong>പുതിയ പ്രതികരണങ്ങൾ ഇനിയും ബന്ധിപ്പിച്ചിട്ടില്ല.</strong>
+        മോഡറേഷനുള്ള ഒരു സൗജന്യ സേവനം (ഉദാ: Cusdis) ബന്ധിപ്പിക്കേണ്ടതുണ്ട്. അത് ചെയ്യുമ്പോൾ
+        അജ്മൽ അതിൽ അംഗീകാരം നൽകണം: അയക്കുന്ന പേര്, ഇമെയിൽ, പ്രതികരണത്തിന്റെ ഉള്ളടക്കം എന്നിവ
+        ആ സേവനത്തിന് ലഭിക്കും എന്നത് അറിഞ്ഞിരിക്കണം. അതുവരെ പ്രതികരണങ്ങൾ സ്വീകരിക്കുന്നില്ല.
+      </div>
+    </section>
+  </article>
+
+  <div id="quote-fab" role="button" tabindex="0">ഉദ്ധരണി കാർഡ്</div>
+  <div id="quote-preview" role="dialog" aria-label="ഉദ്ധരണി കാർഡ്">
+    <div class="box">
+      <canvas width="1080" height="1080"></canvas>
+      <div style="display:flex;gap:.5rem;justify-content:center;margin-top:.8rem;flex-wrap:wrap">
+        <a class="btn btn-primary" data-dl href="#" download>ഡൗൺലോഡ്</a>
+        <button class="btn" type="button" data-share-img>പങ്കുവെക്കുക</button>
+        <button class="btn" type="button" data-close-quote>അടയ്ക്കുക</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @supports (animation-timeline: view()) {
+      [data-motion='full'] .article-cover img {
+        animation: deewan-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+      @keyframes deewan-parallax {
+        from { transform: translateY(-4%) scale(1.07); }
+        to { transform: translateY(4%) scale(1.07); }
+      }
+    }
+  </style>
+</Base>
