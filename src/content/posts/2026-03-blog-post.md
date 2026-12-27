@@ -2,7 +2,7 @@
 title: "അൽ മഖർ"
 date: "2026-03-31T19:14:31.629+05:30"
 updated: "2026-03-31T19:36:13.016+05:30"
-labels: []
+labels: ["യാത്രകളും കാഴ്ചകളും", "യാത്ര"]
 slug: "2026/03/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/03/blog-post.html"
 cover: "/deewan/images/49c16a9b99.webp"

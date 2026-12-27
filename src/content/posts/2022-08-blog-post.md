@@ -2,7 +2,7 @@
 title: "ഏയ്, ഉറക്കക്കാരാ എഴുന്നേൽക്കൂ !"
 date: "2022-08-04T00:09:00.002+05:30"
 updated: "2025-06-14T05:01:33.976+05:30"
-labels: ["ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്"]
+labels: ["വായനയും ഭാഷയും", "ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്"]
 slug: "2022/08/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/08/blog-post.html"
 cover: "/deewan/images/16b77b584a.webp"

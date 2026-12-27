@@ -2,7 +2,7 @@
 title: ""
 date: "2025-09-19T03:29:00.001+05:30"
 updated: "2025-09-19T03:29:09.543+05:30"
-labels: []
+labels: ["ചിന്തയും തസ്‌കിയയും", "കുടുംബം"]
 slug: "2025/09/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2025/09/blog-post.html"
 cover: "/deewan/images/729f36f0d6.webp"

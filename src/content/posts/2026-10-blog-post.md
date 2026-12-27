@@ -2,7 +2,7 @@
 title: "മദീനയിലെ ഈ 'നിഖാബി ശാസ്ത്രജ്ഞ' യെ അറിയുമോ 🇸🇦✨"
 date: "2026-10-11T13:04:26.000+05:30"
 updated: "2026-10-11T13:25:54.290+05:30"
-labels: []
+labels: ["ചിന്തയും തസ്‌കിയയും", "അറിവ്"]
 slug: "2026/10/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/10/blog-post.html"
 cover: "/deewan/images/4e8d9211da.webp"

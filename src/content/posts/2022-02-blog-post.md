@@ -2,7 +2,7 @@
 title: "ഒന്ന് ശ്രമിച്ചു നോക്കൂ  ..."
 date: "2022-02-07T08:08:00.001+05:30"
 updated: "2022-02-07T08:24:17.088+05:30"
-labels: []
+labels: ["വായനയും ഭാഷയും", "ഭാഷ"]
 slug: "2022/02/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/02/blog-post.html"
 cover: "/deewan/images/ce9cd6357b.webp"

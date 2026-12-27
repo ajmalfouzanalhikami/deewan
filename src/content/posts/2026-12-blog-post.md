@@ -2,7 +2,7 @@
 title: "നജ്ദിന്റെ ഹൃദയത്തിലൂടെ: ബുറൈദ യാത്രയുടെ ഒന്നാം ദിനം"
 date: "2026-12-15T17:55:53.471+05:30"
 updated: "2026-12-15T17:55:54.144+05:30"
-labels: []
+labels: ["യാത്രകളും കാഴ്ചകളും", "യാത്ര"]
 slug: "2026/12/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/12/blog-post.html"
 cover: ""

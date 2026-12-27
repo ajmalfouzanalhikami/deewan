@@ -2,7 +2,7 @@
 title: "ഒരു സിംഹാസനത്തിന്റെ വില: ഹുമയൂൺ മാറ്റിയെഴുതിയ ഇന്ത്യൻ മുസ്‌ലിം ചരിത്രം"
 date: "2026-06-06T18:30:54.000+05:30"
 updated: "2026-06-06T22:46:10.876+05:30"
-labels: []
+labels: ["ചരിത്രം", "ഇന്ത്യാചരിത്രം"]
 slug: "2026/06/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/06/blog-post.html"
 cover: "/deewan/images/3a14c36664.webp"

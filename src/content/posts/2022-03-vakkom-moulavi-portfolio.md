@@ -2,7 +2,7 @@
 title: "Vakkom Moulavi Collection"
 date: "2022-03-16T13:22:00.002+05:30"
 updated: "2023-03-10T18:41:25.903+05:30"
-labels: ["വക്കം മൗലവി (റഹി)"]
+labels: ["ജീവചരിത്രം", "വക്കം മൗലവി (റഹി)", "ഗ്രന്ഥപരിചയം"]
 slug: "2022/03/vakkom-moulavi-portfolio"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/03/vakkom-moulavi-portfolio.html"
 cover: "/deewan/images/80bb976d1f.webp"

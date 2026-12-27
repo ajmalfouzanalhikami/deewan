@@ -2,7 +2,7 @@
 title: "രിവായ : ഹദീസ് വിമർശനങ്ങൾക്കെതിരെ ഒരു പുത്തൻ കാൽവെയ്പ്"
 date: "2022-11-02T00:14:00.001+05:30"
 updated: "2022-11-02T05:54:28.052+05:30"
-labels: ["കഴിഞ്ഞുപോയ ദിനരാത്രങ്ങൾ (ഡയറി)"]
+labels: ["വായനയും ഭാഷയും", "ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്", "ഹദീസ്"]
 slug: "2022/11/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/11/blog-post.html"
 cover: "/deewan/images/7cfed49744.webp"

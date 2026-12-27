@@ -2,7 +2,7 @@
 title: "KSRTC Helpline"
 date: "2021-05-16T02:24:00.001+05:30"
 updated: "2021-05-16T02:41:12.620+05:30"
-labels: ["Covid 19", "KSRTC"]
+labels: ["അനർഘനിമിഷങ്ങൾ", "KSRTC", "Covid 19"]
 slug: "2021/05/ksrtc-helpline"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2021/05/ksrtc-helpline.html"
 cover: "/deewan/images/181de5b100.webp"

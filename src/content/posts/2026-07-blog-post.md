@@ -2,7 +2,7 @@
 title: "സമാസിമകളും ദൗറഖും"
 date: "2026-07-07T06:45:59.000+05:30"
 updated: "2026-07-07T06:57:54.117+05:30"
-labels: []
+labels: ["യാത്രകളും കാഴ്ചകളും", "ങേ പുതിയ അറിവാണല്ലോ"]
 slug: "2026/07/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/07/blog-post.html"
 cover: "/deewan/images/54b5078ca4.webp"

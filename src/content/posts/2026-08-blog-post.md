@@ -2,7 +2,7 @@
 title: "ഒരു നിശബ്ദ വൈജ്ഞാനിക വിപ്ലവത്തിന്റെ വഴിത്താരയിൽ"
 date: "2026-08-08T19:16:25.168+05:30"
 updated: "2026-08-08T19:17:10.153+05:30"
-labels: []
+labels: ["യാത്രകളും കാഴ്ചകളും", "യാത്ര", "അറിവ്"]
 slug: "2026/08/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/08/blog-post.html"
 cover: "/deewan/images/767cd98e64.webp"

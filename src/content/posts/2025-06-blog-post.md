@@ -2,7 +2,7 @@
 title: "മയോർകയിലെ പാതിരി"
 date: "2025-06-05T13:03:00.002+05:30"
 updated: "2025-06-05T13:20:29.903+05:30"
-labels: []
+labels: ["ചരിത്രം"]
 slug: "2025/06/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2025/06/blog-post.html"
 cover: "/deewan/images/78f93d844e.webp"

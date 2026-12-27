@@ -2,7 +2,7 @@
 title: "കഴുത്തില്ലാത്ത ഖാദിയുടെ കഥ"
 date: "2026-11-08T20:34:57.000+05:30"
 updated: "2026-11-08T20:41:21.057+05:30"
-labels: []
+labels: ["ചരിത്രം"]
 slug: "2026/11/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/11/blog-post.html"
 cover: ""

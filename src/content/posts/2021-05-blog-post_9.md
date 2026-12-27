@@ -2,7 +2,7 @@
 title: "എന്തുപകാരം"
 date: "2021-05-17T11:29:00.000+05:30"
 updated: "2021-05-17T11:29:42.587+05:30"
-labels: ["ഇമാം അഹ്മദ് ബ്നു ഹമ്പൽ (റഹി)", "മായാമൊഴികൾ", "വിട്ടുവീഴ്ച"]
+labels: ["അനർഘനിമിഷങ്ങൾ", "മായാമൊഴികൾ", "ഇമാം അഹമ്മദ് ബ്നു ഹമ്പൽ (റഹി)"]
 slug: "2021/05/blog-post_9"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2021/05/blog-post_9.html"
 cover: "/deewan/images/90b9c49d33.webp"

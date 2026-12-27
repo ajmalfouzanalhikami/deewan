@@ -2,7 +2,7 @@
 title: ""
 date: "2022-09-11T09:49:00.001+05:30"
 updated: "2022-09-11T10:15:53.806+05:30"
-labels: ["അല്ലാമാ ഹുസൈൻ ബഠാലവി (റഹി)", "ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്", "ഖാദിയാനികൾ"]
+labels: ["ജീവചരിത്രം", "അല്ലാമാ ഹുസൈൻ ബഠാലവി (റഹി)", "ഖാദിയാനികൾ", "ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്"]
 slug: "2022/09/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/09/blog-post.html"
 cover: "/deewan/images/bbdd4dd478.webp"

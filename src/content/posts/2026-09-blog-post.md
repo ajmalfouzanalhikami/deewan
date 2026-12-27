@@ -2,7 +2,7 @@
 title: "ഉരുകിത്തീരുന്ന ജീവിതങ്ങളും ഒരു തുള്ളി കരുണയും"
 date: "2026-09-01T08:07:54.173+05:30"
 updated: "2026-09-01T08:08:02.083+05:30"
-labels: []
+labels: ["അനർഘനിമിഷങ്ങൾ"]
 slug: "2026/09/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/09/blog-post.html"
 cover: "/deewan/images/325f9cc9e1.webp"

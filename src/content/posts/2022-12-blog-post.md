@@ -2,7 +2,7 @@
 title: "രിഹ്‌ലത്തുൻ ഇല്മിയ്യ (1)"
 date: "2022-12-05T20:36:00.001+05:30"
 updated: "2022-12-07T06:33:19.238+05:30"
-labels: ["യാത്ര"]
+labels: ["യാത്രകളും കാഴ്ചകളും", "യാത്ര"]
 slug: "2022/12/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/12/blog-post.html"
 cover: "/deewan/images/460207ebf3.webp"

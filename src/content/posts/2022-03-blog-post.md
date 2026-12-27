@@ -2,7 +2,7 @@
 title: "പൂന്ത്രാൻ വിളാകത്തെ മുഹമ്മദ്‌ കുഞ്ഞിന്റെ  മകൻ. (6)"
 date: "2022-03-06T11:28:00.001+05:30"
 updated: "2022-03-21T12:05:02.528+05:30"
-labels: ["വക്കം മൗലവി (റഹി)"]
+labels: ["ജീവചരിത്രം", "വക്കം മൗലവി (റഹി)"]
 slug: "2022/03/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/03/blog-post.html"
 cover: ""

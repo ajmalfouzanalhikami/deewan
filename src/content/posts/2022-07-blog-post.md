@@ -2,7 +2,7 @@
 title: ""
 date: "2022-07-31T22:53:00.001+05:30"
 updated: "2022-07-31T22:53:57.439+05:30"
-labels: ["ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്"]
+labels: ["ജീവചരിത്രം", "ഇന്നത്തെ വായനയിൽ തടഞ്ഞത്"]
 slug: "2022/07/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/07/blog-post.html"
 cover: "/deewan/images/1ce06692a7.webp"

@@ -2,7 +2,7 @@
 title: "അനാചാരങ്ങളുടെ 'Organic Spirituality' യും സലഫി നവോത്ഥാനത്തിന്റെ ചരിത്രയാഥാർത്ഥ്യവും"
 date: "2026-11-19T00:55:45.432+05:30"
 updated: "2026-11-19T00:55:56.371+05:30"
-labels: []
+labels: ["ചിന്തയും തസ്‌കിയയും", "മലബാർ", "അറിവ്"]
 slug: "2026/11/organic-spirituality"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/11/organic-spirituality.html"
 cover: "/deewan/images/c93beb1a35.webp"
