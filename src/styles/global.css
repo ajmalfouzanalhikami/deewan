@@ -608,3 +608,33 @@ h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
   padding-top: .5rem;
 }
 .prose figure { margin: 1.6rem 0; }
+
+/* Reader's own reading face and size */
+[data-font='serif'] { --font-body: 'Noto Serif Malayalam', serif; }
+[data-font='manjari'] { --font-body: 'Manjari', sans-serif; }
+[data-font='sans'] { --font-body: 'Noto Sans Malayalam', sans-serif; }
+[data-font='manjari'] .prose, [data-font='sans'] .prose { line-height: calc(var(--lh) + .1); }
+
+.readctl { position: relative; display: block; width: 100%; margin: .7rem 0 0; text-align: start; }
+.readctl .rc-btn {
+  font-family: var(--font-ui); font-size: .86rem; padding: .5rem .9rem; cursor: pointer;
+  background: transparent; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 0;
+}
+.readctl .rc-panel {
+  position: absolute; z-index: 80; top: calc(100% + .4rem); left: 0; right: 0;
+  background: var(--paper); border: 1px solid var(--ink); padding: .7rem; min-width: 0;
+  box-shadow: 0 12px 30px -18px rgba(0,0,0,.5);
+}
+.rc-faces { display: flex; gap: .4rem; }
+.rc-face {
+  flex: 1; padding: .55rem .3rem; cursor: pointer; font-size: 1.05rem; line-height: 1.3;
+  background: var(--cream); color: var(--ink); border: 1px solid var(--line);
+}
+.rc-face[aria-pressed='true'] { border-color: var(--cobalt); color: var(--cobalt); background: var(--paper); }
+.rc-size { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .6rem; }
+.rc-size button {
+  width: 44px; height: 40px; font-size: 1rem; cursor: pointer; background: var(--cream);
+  color: var(--ink); border: 1px solid var(--line);
+}
+.rc-size span { font-size: .8rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+

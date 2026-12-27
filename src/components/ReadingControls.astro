@@ -1,0 +1,72 @@
+---
+---
+<div class="readctl" data-readctl>
+  <button class="rc-btn" type="button" data-rc-toggle aria-expanded="false" aria-controls="rc-panel">
+    അക്ഷരം
+  </button>
+  <div class="rc-panel" id="rc-panel" data-rc-panel hidden>
+    <div class="rc-faces" role="group" aria-label="അക്ഷരരൂപം">
+      <button class="rc-face" type="button" data-rc-font="serif" style="font-family:'Noto Serif Malayalam',serif" aria-pressed="true">അക്ഷരം</button>
+      <button class="rc-face" type="button" data-rc-font="manjari" style="font-family:'Manjari',sans-serif" aria-pressed="false">അക്ഷരം</button>
+      <button class="rc-face" type="button" data-rc-font="sans" style="font-family:'Noto Sans Malayalam',sans-serif" aria-pressed="false">അക്ഷരം</button>
+    </div>
+    <div class="rc-size">
+      <button type="button" data-rc-size="-1" aria-label="ചെറുതാക്കുക">A−</button>
+      <span data-rc-val>100%</span>
+      <button type="button" data-rc-size="1" aria-label="വലുതാക്കുക">A+</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'deewan:prefs';
+    var DEF = { theme: 'light', font: 'serif', size: 1.06, lh: 1.95, measure: 34, motion: 'full', mode: 'scroll' };
+    var D = document.documentElement;
+    var box = document.querySelector('[data-readctl]');
+    if (!box) return;
+    var toggle = box.querySelector('[data-rc-toggle]');
+    var panel = box.querySelector('[data-rc-panel]');
+    var val = box.querySelector('[data-rc-val]');
+    var faces = box.querySelectorAll('[data-rc-font]');
+    var steps = box.querySelectorAll('[data-rc-size]');
+
+    function read() {
+      try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+      catch (e) { return Object.assign({}, DEF); }
+    }
+    function write(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+    function paint(p) {
+      D.dataset.font = p.font;
+      D.style.setProperty('--fs', p.size + 'rem');
+      faces.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rc-font') === p.font)); });
+      if (val) val.textContent = Math.round((p.size / 1.06) * 100) + '%';
+    }
+    var p = read();
+    paint(p);
+
+    toggle.addEventListener('click', function () {
+      var open = panel.hasAttribute('hidden');
+      if (open) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!box.contains(e.target) && !panel.hasAttribute('hidden')) {
+        panel.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    faces.forEach(function (b) {
+      b.addEventListener('click', function () {
+        p.font = b.getAttribute('data-rc-font'); write(p); paint(p);
+      });
+    });
+    steps.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = parseInt(b.getAttribute('data-rc-size'), 10);
+        p.size = Math.min(1.35, Math.max(0.94, Math.round((p.size + d * 0.06) * 100) / 100));
+        write(p); paint(p);
+      });
+    });
+  })();
+</script>

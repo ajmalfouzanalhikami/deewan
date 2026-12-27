@@ -4,6 +4,7 @@ import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '
 import { allPosts, render } from '../../../lib/posts';
 import commentsData from '../../../data/comments.json';
 import VoicePlayer from '../../../components/VoicePlayer.astro';
+import ReadingControls from '../../../components/ReadingControls.astro';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -65,6 +66,7 @@ const jsonld = {
           {d.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
         </div>
         {d.audio && <VoicePlayer src={d.audio} seconds={d.audioDuration} />}
+        <ReadingControls />
         <div class="article-tools">
           <button class="tool" type="button" data-focus-btn aria-pressed="false" title="ശ്രദ്ധാകേന്ദ്രീകരണ മോഡ്">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
