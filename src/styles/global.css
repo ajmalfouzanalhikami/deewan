@@ -645,3 +645,11 @@ h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 }
 .rc-size span { font-size: .8rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 
+
+/* Malayalam is not a tracked script: tracking splits its conjuncts.
+   Everything on this site is Malayalam except the small Latin logotype, so tracking is off
+   everywhere and kept only for .latin. */
+body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption, td, th, small, strong, em, div, time, b {
+  letter-spacing: normal !important;
+}
+.latin, .brand .latin { letter-spacing: .3em !important; }
