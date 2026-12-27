@@ -7,6 +7,8 @@ slug: "2022/12/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/12/blog-post.html"
 cover: "/deewan/images/460207ebf3.webp"
 excerpt: "കഴിഞ്ഞ വർഷം നവംബറിൽ പ്രിയപ്പെട്ട ഉസ്താദ് ഫൈസൽ മൗലവിയും കുഞ്ഞാലിയാക്കയും ഹംസ ശാകിർക്കായും ജിയാദ്ക്കായും ഞങ്ങളുടെ ബാച്ചും ചേർന്ന് ഉത്തരേന്ത്യയിലെ മുബാറക്പൂരിലേക്ക് നടത്തിയ രിഹ്‌ല ഇൽമിയ്യ മനസ്സിൽ നിന്ന് പോയിട്ടില്ല. ഇപ്പൊ ഇതാ അടുത്ത ഒരവസരം…"
+audio: "/deewan/audio/2022-12-blog-post.mp3"
+audioDuration: 992
 wordCount: 1569
 commentCount: 10
 ---
