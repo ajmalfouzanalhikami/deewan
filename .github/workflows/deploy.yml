@@ -1,14 +1,19 @@
 name: Deploy Deewan
 
+# Three ways in:
+#   - a push to main (a hand edit, a studio post, a merge)
+#   - the daily sync at 07:00 Riyadh time, which pulls the Blogger blog and
+#     rebuilds whether or not anyone is watching
+#   - the Run workflow button (manual)
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */6 * * *'   # rebuilds so scheduled posts go live on their own
+    - cron: '0 4 * * *'   # 04:00 UTC = 07:00 Asia/Riyadh
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # the daily sync commits new posts back to main
   pages: write
   id-token: write
 
@@ -21,16 +26,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # 1. Pull anything new or edited from deewanbyfouzan.blogspot.com.
+      #    Idempotent: with nothing new it writes nothing and the commit step is skipped.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sync dependencies
+        run: pip install --quiet beautifulsoup4 pillow
+      - name: Sync from Blogger
+        id: sync
+        run: python3 scripts/sync_blogger.py
+
+      # 2. Build the site from whatever is now in src/content/posts.
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
       - run: npm run build
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+      # 3. Record the imported posts in git, so tomorrow's run compares against them.
+      #    Runs after the artifact is uploaded: a push problem can never cost the deploy.
+      - name: Commit new posts
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new or edited posts. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "Deewan sync"
+          git config user.email "deewan-sync@users.noreply.github.com"
+          git add -A src/content src/data public/images public/og
+          git commit -m "sync: import from Blogger $(date -u +%Y-%m-%d)"
+          git push
 
   deploy:
     needs: build
