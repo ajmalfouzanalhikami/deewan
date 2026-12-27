@@ -6,7 +6,7 @@ labels: []
 slug: "2022/01/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/01/blog-post.html"
 cover: ""
-excerpt: "محمد س الرسول صلى الله عليه وسلم"
+excerpt: "محمد س الرسول صلى الله عليه وسلم…"
 wordCount: 7
 commentCount: 0
 ---
