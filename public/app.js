@@ -19,6 +19,15 @@
     D.style.setProperty('--measure', p.measure + 'rem');
   }
 
+
+  var GISCUS_THEME = { light: 'light', sepia: 'light', dark: 'dark', tile: 'dark_dimmed' };
+  function syncGiscus() {
+    var t = GISCUS_THEME[D.dataset.theme] || 'light';
+    document.querySelectorAll('iframe.giscus-frame').forEach(function (f) {
+      try { f.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, 'https://giscus.app'); } catch (e) {}
+    });
+  }
+
   /* ---------- settings panel ---------- */
   var panel = document.getElementById('settings');
   function syncPanel() {
@@ -55,7 +64,7 @@
       var g = b.parentElement.dataset.group;
       var reload = g === 'mode' && p.mode !== b.dataset.value;
       p[g] = b.dataset.value;
-      save(p); apply(p); syncPanel();
+      save(p); apply(p); syncPanel(); syncGiscus();
       if (reload) setTimeout(function () { location.reload(); }, 120);
     });
     panel.addEventListener('input', function (e) {
@@ -506,6 +515,44 @@
       prev.addEventListener('click', function (e) {
         if (e.target === prev || e.target.closest('[data-close-quote]')) prev.classList.remove('on');
       });
+    }
+  }
+
+
+  /* ---------- comments (giscus, GitHub Discussions) ---------- */
+  var giscusEl = document.querySelector('[data-giscus]');
+  if (giscusEl) {
+    var mountGiscus = function () {
+      if (giscusEl.querySelector('script')) return;
+      var sc = document.createElement('script');
+      sc.src = 'https://giscus.app/client.js';
+      sc.async = true;
+      sc.crossOrigin = 'anonymous';
+      var cfg = {
+        'data-repo': 'ajmalfouzanalhikami/deewan',
+        'data-repo-id': 'R_kgDOWjFVuQ',
+        'data-category': 'Announcements',
+        'data-category-id': 'DIC_kwDOWjFVuc4DOhfz',
+        'data-mapping': 'specific',
+        'data-term': giscusEl.dataset.term || location.pathname,
+        'data-strict': '1',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'bottom',
+        'data-theme': GISCUS_THEME[D.dataset.theme] || 'light',
+        'data-lang': 'en',
+        'data-loading': 'lazy'
+      };
+      Object.keys(cfg).forEach(function (k) { sc.setAttribute(k, cfg[k]); });
+      giscusEl.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      var gio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { mountGiscus(); gio.disconnect(); } });
+      }, { rootMargin: '400px' });
+      gio.observe(giscusEl);
+    } else {
+      mountGiscus();
     }
   }
 
