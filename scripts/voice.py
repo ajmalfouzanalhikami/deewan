@@ -101,20 +101,25 @@ def main():
 
     async def build():
         sem = asyncio.Semaphore(8)
-        async def one(path, kind, txt, r, pi, v):
+        async def one(path, kind, txt, r, pi, vol_):
             if kind == "gap":
                 subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                                 "anullsrc=r=24000:cl=mono", "-t", txt, "-c:a", "libmp3lame", "-b:a", "48k", path], check=True)
                 return
             async with sem:
-                for attempt in range(4):
-                    try:
-                        await say(txt, ML_VOICE if kind == "ml" else AR_VOICE, r, pi, v, path)
-                        return
-                    except Exception:
-                        if attempt == 3:
-                            raise
-                        await asyncio.sleep(2 + attempt * 3)
+                variants = [txt, re.sub(r'[\u200b-\u200f\u202a-\u202e\u2066-\u2069]', '', txt),
+                            re.sub(r'[^\u0d00-\u0d7f\u0600-\u06ff\s.,;:!?\'"()\-]', ' ', txt)]
+                for v in variants:
+                    for attempt in range(3):
+                        try:
+                            await say(v, ML_VOICE if kind == "ml" else AR_VOICE, r, pi, v_, path) if False else await say(v, ML_VOICE if kind == "ml" else AR_VOICE, r, pi, vol_, path)
+                            return
+                        except Exception:
+                            await asyncio.sleep(1 + attempt * 2)
+                with open('/tmp/voice-skips.log', 'a') as fh:
+                    fh.write(path + '\t' + txt[:120].replace('\n', ' ') + '\n')
+                subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                                "anullsrc=r=24000:cl=mono", "-t", "0.4", "-c:a", "libmp3lame", "-b:a", "48k", path], check=True)
         await asyncio.gather(*[one(*j) for j in jobs])
     asyncio.run(build())
 

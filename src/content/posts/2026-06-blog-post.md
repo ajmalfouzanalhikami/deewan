@@ -7,6 +7,8 @@ slug: "2026/06/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/06/blog-post.html"
 cover: "/deewan/images/3a14c36664.webp"
 excerpt: "മദീന യൂണിവേഴ്സിറ്റിയിലെ ഒരു വർഷത്തെ പഠനവും പരീക്ഷയും അവസാനിച്ച് വെക്കേഷനായി നാട്ടിലേക്ക് വരാൻ ഡൽഹിയിലാണ് ഫ്ലൈറ്റ് ഇറങ്ങിയത്. യൂണിവേഴ്സിറ്റിയുടെ പുതിയ നയമനുസരിച്ച് വിദേശരാജ്യങ്ങളിലെ വിദ്യാർത്ഥികൾക്ക് അതത് തലസ്ഥാനനഗരികളിലേക്ക് മാത്രമാണ്…"
+audio: "/deewan/audio/2026-06-blog-post.mp3"
+audioDuration: 1848
 wordCount: 2778
 commentCount: 11
 ---

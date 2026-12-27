@@ -3,6 +3,8 @@
 import glob, json, os, re, subprocess, sys, time
 
 BUDGET = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 95
+SHARD = int(sys.argv[sys.argv.index("--shard") + 1]) if "--shard" in sys.argv else 0
+OF = int(sys.argv[sys.argv.index("--of") + 1]) if "--of" in sys.argv else 1
 FFPROBE = "ffprobe"
 posts = []
 for f in glob.glob("src/content/posts/*.md"):
@@ -21,6 +23,7 @@ for f in glob.glob("src/content/posts/*.md"):
         continue
     posts.append((w, slug, f))
 posts.sort()
+posts = [p for i, p in enumerate(posts) if i % OF == SHARD]
 total_left = len(posts)
 start = time.time()
 done = 0

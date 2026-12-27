@@ -7,6 +7,8 @@ slug: "2022/11/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/11/blog-post.html"
 cover: "/deewan/images/7cfed49744.webp"
 excerpt: "ബഗ്ദാദ് അബ്ബാസികളുടെ കാലത്തെ ഇസ്‌ലാമിക തലസ്ഥാന നഗരി. ഹിജ്റ രണ്ടാം നൂറ്റാണ്ടിന്റെ രണ്ടാം പകുതിയിലെ ഏതോ ഒരു ദിവസമായിരുന്നു അന്ന് . ഖലീഫ ഹാറൂൻ റഷീദിന്റെ മുമ്പിൽ ഒരു സിൻദീഖിനെ ഹാജരാക്കിയിരിക്കുകയാണ്. തന്നെ വധശിക്ഷക്ക് വിധേയനാക്കാൻ തീരുമാനിച്ച…"
+audio: "/deewan/audio/2022-11-blog-post.mp3"
+audioDuration: 873
 wordCount: 1527
 commentCount: 0
 ---
