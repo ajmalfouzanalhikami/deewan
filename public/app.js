@@ -180,7 +180,7 @@
     if (firstP) {
       var walker = document.createTreeWalker(firstP, NodeFilter.SHOW_TEXT, null);
       var node = walker.nextNode();
-      if (node && node.nodeValue.trim()) {
+      if (node && node.nodeValue.trim() && node.parentNode === firstP) {
         var txt = node.nodeValue;
         var lead = txt.length - txt.replace(/^\s+/, '').length;
         var graphemes = null;
