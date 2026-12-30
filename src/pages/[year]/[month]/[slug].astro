@@ -2,10 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '../../../lib/site';
 import { allPosts, render } from '../../../lib/posts';
-import commentsData from '../../../data/comments.json';
 import VoicePlayer from '../../../components/VoicePlayer.astro';
 import ReadingControls from '../../../components/ReadingControls.astro';
-import Comments from '../../../components/Comments.astro';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -27,7 +25,6 @@ const idx = posts.findIndex((p) => p.data.slug === d.slug);
 const newer = idx > 0 ? posts[idx - 1] : null;
 const older = idx < posts.length - 1 ? posts[idx + 1] : null;
 
-const comments = ((commentsData as Record<string, any[]>)[d.slug] || []);
 const strip = (h: string) =>
   h.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
 
@@ -129,33 +126,6 @@ const jsonld = {
       </div>
     </section>
 
-    <section class="comments">
-      <div class="eyebrow">പ്രതികരണങ്ങൾ</div>
-      <div class="reactions">
-        <button class="tool" type="button" data-react="like" aria-pressed="false">ഇഷ്ടപ്പെട്ടു</button>
-        <button class="tool" type="button" data-react="heart" aria-pressed="false">ഹൃദയം</button>
-        <button class="tool" type="button" data-react="think" aria-pressed="false">ചിന്തിപ്പിച്ചു</button>
-      </div>
-      <p class="ui" style="font-size:.76rem;color:var(--ink-faint);margin-top:-.6rem">
-        പ്രതികരണങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്നു; ഒരു സെർവറിലേക്കും പോകുന്നില്ല.
-      </p>
-
-      {comments.length > 0 ? (
-        <div style="margin-top:1.4rem">
-          {comments.map((c: any) => (
-            <div class="comment">
-              <div class="who">{c.author}</div>
-              <div class="when">{mlDate(c.date)}</div>
-              <div class="body" style="white-space:pre-line">{strip(c.body)}</div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p class="ui" style="font-size:.9rem;color:var(--ink-faint);margin-top:1.4rem">ഈ ലേഖനത്തിന് പഴയ ബ്ലോഗിൽ പ്രതികരണങ്ങളൊന്നും ഇല്ലായിരുന്നു.</p>
-      )}
-
-      <Comments term={d.slug} title={title} />
-    </section>
   </article>
 
   <div id="quote-fab" role="button" tabindex="0">ഉദ്ധരണി കാർഡ്</div>
