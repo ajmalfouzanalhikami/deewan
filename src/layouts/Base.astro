@@ -146,6 +146,22 @@ const base = import.meta.env.BASE_URL;
     </nav>
     <Settings />
     <script src={url('app.js')} defer></script>
-    <script src={url('map3d.js')} defer></script>
+    <div id="map-src" hidden data-3d={url('map3d.js')} data-2d={url('map2d.js')}></div>
+    <script is:inline>
+      /* Load a map engine only on the page that actually carries that map. */
+      (function () {
+        function load(src) {
+          var s = document.createElement('script');
+          s.src = src; s.defer = true; document.body.appendChild(s);
+        }
+        function go() {
+          var src = document.getElementById('map-src');
+          if (!src) return;
+          if (document.querySelector('[data-map3d]')) load(src.getAttribute('data-3d'));
+          if (document.querySelector('[data-map2d]')) load(src.getAttribute('data-2d'));
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', go); } else { go(); }
+      })();
+    </script>
   </body>
 </html>
