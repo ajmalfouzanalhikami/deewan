@@ -330,9 +330,9 @@
     stage.appendChild(leaders);
     CITIES.forEach(function (ct) {
       var ln = document.createElementNS(svgNS, 'line');
-      ln.setAttribute('stroke', '#7d7261');
-      ln.setAttribute('stroke-width', '1');
-      ln.setAttribute('opacity', '0.7');
+      ln.setAttribute('stroke', '#6b6153');
+      ln.setAttribute('stroke-width', '1.2');
+      ln.setAttribute('opacity', '0.85');
       leaders.appendChild(ln);
       ct._ln = ln;
     });
@@ -383,62 +383,46 @@
         live.push(ct);
       });
       if (!live.length) return;
-      live.sort(function (a2, b2) { return a2._sx - b2._sx; });
-      var pad = 5;
-      if (W2 < 560) {
-        var top = Infinity, bot = -Infinity;
-        live.forEach(function (ct) { top = Math.min(top, ct._sy); bot = Math.max(bot, ct._sy); });
-        var rowA = [], rowB = [];
-        live.forEach(function (ct, i) { (i % 2 ? rowB : rowA).push(ct); });
-        function pack(row, y) {
-          var total = row.reduce(function (t, ct) { return t + (ct._el.offsetWidth || 60); }, 0);
-          var gaps = Math.max(0, row.length - 1) * 6;
-          var x = Math.max(pad, (W2 - total - gaps) / 2);
-          row.forEach(function (ct) {
-            var w = ct._el.offsetWidth || 60;
-            setLabel(ct, Math.min(W2 - pad - w / 2, Math.max(pad + w / 2, x + w / 2)), y);
-            x += w + 6;
-          });
-        }
-        var yA = Math.max(pad + 11, top - 30);
-        var yB = Math.min(H2 - pad - 11, bot + 40);
-        if (yB - yA < 34) { yA = Math.max(pad + 11, yA - 22); yB = Math.min(H2 - pad - 11, yB + 22); }
-        pack(rowA, yA);
-        pack(rowB, yB);
-        return;
-      }
+      /* Every label belongs to its own pin: it starts a fixed few pixels away
+         and only ever moves further out along that same direction, never into a
+         row of its own. If two would collide, the one further from the centre
+         moves; the pin, the leader and the name stay tied together. */
+      live.sort(function (a2, b2) { return (a2._sy - b2._sy) || (a2._sx - b2._sx); });
+      var pad = 6;
       var placed = [];
-      function overlaps(x0, y0, x1, y1) {
+      function hits(x0, y0, x1, y1) {
         for (var i = 0; i < placed.length; i++) {
           var q = placed[i];
-          if (x0 < q[2] + 4 && x1 > q[0] - 4 && y0 < q[3] + 4 && y1 > q[1] - 4) return true;
+          if (x0 < q[2] + 3 && x1 > q[0] - 3 && y0 < q[3] + 3 && y1 > q[1] - 3) return true;
         }
         return false;
       }
-      live.slice().sort(function (a2, b2) { return (a2._sy - b2._sy) || (a2._sx - b2._sx); }).forEach(function (ct) {
-        var w = ct._el.offsetWidth || 70, h = ct._el.offsetHeight || 20;
+      var DIRS = [[0, -1], [1, -1], [-1, -1], [1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1]];
+      var STEPS = [12, 17, 23, 30, 38, 48];
+      live.forEach(function (ct) {
+        var w = ct._el.offsetWidth || 70, h = ct._el.offsetHeight || 22;
         var hw = w / 2, hh = h / 2;
-        var shifts = [0, -24, 24, -48, 48, -72, 72];
         var chosen = null;
-        for (var k = 0; k < 6 && !chosen; k++) {
-          for (var d = 0; d < 2 && !chosen; d++) {
-            var cy = ct._sy + (d === 0 ? -1 : 1) * (16 + k * 20);
-            for (var si = 0; si < shifts.length; si++) {
-              var cx = ct._sx + shifts[si];
-              if (cx - hw < pad || cx + hw > W2 - pad) continue;
-              if (cy - hh < pad || cy + hh > H2 - pad) continue;
-              if (overlaps(cx - hw, cy - hh, cx + hw, cy + hh)) continue;
-              chosen = [cx, cy];
-              break;
-            }
+        /* direction first, distance second: a label would rather sit a little
+           lower beside its pin than far above it. */
+        for (var di = 0; di < DIRS.length && !chosen; di++) {
+          for (var si = 0; si < STEPS.length && !chosen; si++) {
+            var ux = DIRS[di][0], uy = DIRS[di][1];
+            var len = Math.sqrt(ux * ux + uy * uy) || 1;
+            ux /= len; uy /= len;
+            var cx = ct._sx + ux * (STEPS[si] + hw * Math.abs(ux));
+            var cy = ct._sy + uy * (STEPS[si] + hh * Math.abs(uy));
+            if (cx - hw < pad || cx + hw > W2 - pad) continue;
+            if (cy - hh < pad || cy + hh > H2 - pad) continue;
+            if (hits(cx - hw, cy - hh, cx + hw, cy + hh)) continue;
+            chosen = [cx, cy];
           }
         }
         if (!chosen) {
           chosen = [Math.min(Math.max(ct._sx, pad + hw), W2 - pad - hw),
-                    Math.min(Math.max(ct._sy + 16, pad + hh), H2 - pad - hh)];
+                    Math.min(Math.max(ct._sy - hh - 13, pad + hh), H2 - pad - hh)];
         }
-        var bx = chosen[0] - hw, by = chosen[1] - hh;
-        placed.push([bx, by, bx + w, by + h]);
+        placed.push([chosen[0] - hw, chosen[1] - hh, chosen[0] + hw, chosen[1] + hh]);
         setLabel(ct, chosen[0], chosen[1]);
       });
     }
