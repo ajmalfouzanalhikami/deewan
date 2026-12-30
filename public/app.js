@@ -147,7 +147,9 @@
     kids.forEach(function (el) {
       if (el.tagName === 'P' || el.tagName === 'DIV') {
         count++;
-        if (count % 7 === 0) {
+        var prev = el.previousElementSibling;
+        var quiet = el.hasAttribute('data-no-ornament') || (prev && prev.hasAttribute('data-no-ornament'));
+        if (count % 7 === 0 && !quiet) {
           var d = document.createElement('div');
           d.innerHTML = ornSvg;
           var svg = d.firstChild;
