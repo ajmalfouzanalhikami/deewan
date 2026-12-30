@@ -40,7 +40,7 @@
   ];
 
   var ROUTES = [
-    { kind: 'mongol', pts: [[44.36, 33.31], [40.0, 35.4], [37.16, 36.20], [36.29, 33.51]] },
+    { kind: 'mongol', pts: [[44.36, 33.31], [40.0, 35.4], [37.16, 36.20], [36.29, 33.51], [35.35, 32.55]] },
     { kind: 'mamluk', pts: [[31.24, 30.04], [32.9, 31.0], [34.47, 31.50], [35.35, 32.55]] }
   ];
 
@@ -384,8 +384,8 @@
             x += w + 6;
           });
         }
-        var yA = Math.max(pad + 11, top - 26);
-        var yB = Math.min(H2 - pad - 11, bot + 26);
+        var yA = Math.max(pad + 11, top - 30);
+        var yB = Math.min(H2 - pad - 11, bot + 40);
         if (yB - yA < 34) { yA = Math.max(pad + 11, yA - 22); yB = Math.min(H2 - pad - 11, yB + 22); }
         pack(rowA, yA);
         pack(rowB, yB);
