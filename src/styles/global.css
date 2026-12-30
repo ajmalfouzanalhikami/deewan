@@ -658,3 +658,26 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 .bio p { color: var(--ink-soft); margin: 0 0 1.05rem; font-size: 1.02rem; line-height: 1.95; }
 .bio p:last-child { margin-bottom: 0; }
 .bio a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Ayn Jalut 3D relief */
+.map3d{position:relative;margin:2.4rem auto;max-width:44rem;border:1px solid #d9cdb4;border-radius:3px;background:#f7f1e3;padding:.9rem .9rem .7rem;overflow:hidden}
+.map3d-head{font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.82rem;letter-spacing:.06em;color:#56503f;margin:0 0 .5rem}
+.map3d-stage{position:relative;width:100%;height:0;padding-bottom:56%;overflow:hidden;border-radius:2px;background:#e3d9bd}
+.map3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.map3d-labels{position:absolute;inset:.9rem .9rem auto;height:0;pointer-events:none}
+.map3d-label{position:absolute;top:0;left:0;pointer-events:auto;transform:translate(-50%,-140%);background:rgba(247,241,227,.92);border:1px solid #d9cdb4;border-radius:999px;padding:.12rem .5rem;font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.72rem;line-height:1.5;color:#201d19;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.map3d-label.is-big{border-color:#17396b;color:#17396b;font-weight:600}
+.map3d-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map3d-label:hover,.map3d-label.is-on{background:#17396b;color:#f7f1e3;border-color:#17396b}
+.map3d-label.is-hidden{display:none}
+.map3d-note{margin:.6rem 0 0;font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.84rem;line-height:1.6;color:#201d19}
+.map3d-range{width:100%;margin:.7rem 0 .2rem;accent-color:#9c5a3c}
+.map3d-stamp{font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.78rem;color:#56503f;letter-spacing:.02em}
+.map3d-fallback{margin:0;font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.9rem;line-height:1.6;color:#201d19}
+@media(max-width:560px){.map3d{padding:.7rem .6rem .6rem}.map3d-label{font-size:.66rem;padding:.1rem .42rem}}
+.map3d-sound{position:absolute;top:.45rem;right:.5rem;width:1.9rem;height:1.9rem;padding:0;display:grid;place-items:center;background:#f7f1e3;border:1px solid #d9cdb4;border-radius:999px;cursor:pointer;color:#56503f;transition:background .2s,color .2s,border-color .2s}
+.map3d-sound svg{width:1rem;height:1rem;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;fill-rule:nonzero}
+.map3d-sound svg path:first-child{stroke:none}
+.map3d-sound svg .wave{fill:none;stroke-width:1.5;opacity:0;transition:opacity .2s}
+.map3d-sound.is-on{background:#17396b;border-color:#17396b;color:#f7f1e3}
+.map3d-sound.is-on svg .wave{opacity:1}
