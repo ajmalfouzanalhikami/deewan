@@ -4,10 +4,16 @@
 (function () {
   var host = document.querySelector('.map2d[data-map2d]');
   if (!host) return;
+  /* the site can live under a base path (/deewan/), so resolve the picture
+     against this script's own address rather than the domain root */
+  var self = document.currentScript || document.querySelector('script[src*="map2d.js"]');
+  var base = self ? new URL('.', self.src).href : location.href;
   var stage = host.querySelector('.map2d-stage');
   var slider = host.querySelector('.map2d-range');
   var stamp = host.querySelector('.map2d-stamp');
   var note = host.querySelector('.map2d-note');
+  var img = host.querySelector('img[data-src]');
+  if (img && !img.src) { img.src = base + img.getAttribute('data-src'); }
   var labels = [].slice.call(host.querySelectorAll('.map2d-label'));
   if (!stage || !labels.length) return;
 
