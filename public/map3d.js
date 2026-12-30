@@ -94,8 +94,20 @@
     var aspect = W / H;
     var view = Math.max(1 / aspect, 0.5) * 1.02;
     var cam = new THREE.OrthographicCamera(-view * aspect / 2, view * aspect / 2, view / 2, -view / 2, 0.01, 10);
-    cam.position.set(0, 1.02, 0.94);
-    cam.lookAt(0, 0, -0.01);
+    var orbitAz = 0, orbitEl = 0.823, orbitZoom = 1, orbitR = 1.395;
+    function placeCam() {
+      cam.position.set(
+        orbitR * Math.cos(orbitEl) * Math.sin(orbitAz),
+        orbitR * Math.sin(orbitEl),
+        orbitR * Math.cos(orbitEl) * Math.cos(orbitAz)
+      );
+      cam.lookAt(0, 0, 0);
+      var a = (renderer.domElement.clientWidth || W) / (renderer.domElement.clientHeight || H);
+      var v = Math.max(1 / a, 0.5) * 1.02 / orbitZoom;
+      cam.left = -v * a / 2; cam.right = v * a / 2; cam.top = v / 2; cam.bottom = -v / 2;
+      cam.updateProjectionMatrix();
+    }
+    placeCam();
 
     scene.add(new THREE.AmbientLight(0xfff6e6, 1.2));
     var sun = new THREE.DirectionalLight(0xfff1d8, 1.4);
@@ -426,6 +438,82 @@
         setLabel(ct, chosen[0], chosen[1]);
       });
     }
+    // drag to turn the map, pinch or wheel to zoom
+    var cvs = renderer.domElement;
+    cvs.style.touchAction = 'none';
+    cvs.style.cursor = 'grab';
+    var down = {}, lastDist = 0;
+    function twoPts() { var k = Object.keys(down); return k.length >= 2 ? [down[k[0]], down[k[1]]] : null; }
+    function dist2() { var p = twoPts(); return p ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0; }
+    var tap = null;
+    cvs.addEventListener('pointerdown', function (e) {
+      down[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+      lastDist = dist2();
+      tap = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId, moved: 0 };
+      cvs.style.cursor = 'grabbing';
+      e.preventDefault();
+    });
+    cvs.addEventListener('pointermove', function (e) {
+      var p = down[e.pointerId];
+      if (!p) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if (tap && tap.id === e.pointerId) tap.moved += Math.abs(dx) + Math.abs(dy);
+      if (twoPts()) {
+        var d = dist2();
+        if (lastDist > 0 && d > 0) {
+          orbitZoom = Math.min(3.2, Math.max(1, orbitZoom * (d / lastDist)));
+          lastDist = d;
+          placeCam(); kick();
+        }
+        e.preventDefault();
+        return;
+      }
+      orbitAz -= dx * 0.006;
+      orbitEl = Math.min(1.36, Math.max(0.34, orbitEl + dy * 0.004));
+      placeCam(); kick();
+      e.preventDefault();
+    });
+    function pickAt(cx, cy) {
+      var r = cvs.getBoundingClientRect();
+      var x = cx - r.left, y = cy - r.top;
+      var best = null, bd = 30;
+      CITIES.forEach(function (ct) {
+        if (!ct._el || ct._el.classList.contains('is-hidden')) return;
+        if (typeof ct._sx !== 'number') return;
+        var d = Math.hypot(ct._sx - x, ct._sy - y);
+        if (d < bd) { bd = d; best = ct; }
+      });
+      return best;
+    }
+    function release(e) {
+      var wasTap = tap && tap.id === e.pointerId && tap.moved < 7 && (Date.now() - tap.t) < 700;
+      var px = tap ? tap.x : 0, py = tap ? tap.y : 0;
+      delete down[e.pointerId];
+      if (!Object.keys(down).length) { lastDist = 0; cvs.style.cursor = 'grab'; }
+      else { lastDist = dist2(); }
+      if (e.type === 'pointerup' && wasTap) {
+        var hit = pickAt(px, py);
+        if (hit) showNote(hit);
+      }
+      if (e.type === 'pointerup') tap = null;
+    }
+    cvs.addEventListener('pointerup', release);
+    cvs.addEventListener('pointercancel', release);
+    cvs.addEventListener('pointerleave', release);
+    cvs.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      orbitZoom = Math.min(3.2, Math.max(1, orbitZoom * (e.deltaY < 0 ? 1.08 : 0.93)));
+      placeCam(); kick();
+    }, { passive: false });
+    host._map3d = {
+      cam: cam,
+      state: function () { return { az: orbitAz, el: orbitEl, zoom: orbitZoom, x: cam.position.x, y: cam.position.y, z: cam.position.z }; },
+      pins: function () { return CITIES.map(function (ct) { return { name: ct.name, x: ct._sx, y: ct._sy, on: !!(ct._el && !ct._el.classList.contains('is-hidden')) }; }); },
+      rect: function () { var r = cvs.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; }
+    };
+
     var frames = 0, lastT = 0, onScreen = true;
     function tick(ts) {
       if (reduced) {
@@ -467,10 +555,7 @@
     window.addEventListener('resize', function () {
       var w = stage.clientWidth || W, h = stage.clientHeight || Math.round(w * 0.56);
       renderer.setSize(w, h);
-      var a = w / h;
-      view = Math.max(1 / a, 0.5) * 1.02;
-      cam.left = -view * a / 2; cam.right = view * a / 2; cam.top = view / 2; cam.bottom = -view / 2;
-      cam.updateProjectionMatrix();
+      placeCam();
       kick();
     });
     setStop(slider ? +slider.value : 0);

@@ -665,7 +665,7 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 .map3d-stage{position:relative;width:100%;height:0;padding-bottom:56%;overflow:hidden;border-radius:2px;background:#e3d9bd}
 .map3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .map3d-labels{position:absolute;inset:.9rem .9rem auto;height:0;pointer-events:none}
-.map3d-label{position:absolute;top:0;left:0;pointer-events:auto;transform:translate(-50%,-140%);background:rgba(247,241,227,.92);border:1px solid #d9cdb4;border-radius:999px;padding:.12rem .5rem;font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.72rem;line-height:1.5;color:#201d19;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.map3d-label{position:absolute;top:0;left:0;pointer-events:none;transform:translate(-50%,-140%);background:rgba(247,241,227,.92);border:1px solid #d9cdb4;border-radius:999px;padding:.12rem .5rem;font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.72rem;line-height:1.5;color:#201d19;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .map3d-label.is-big{border-color:#17396b;color:#17396b;font-weight:600}
 .map3d-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map3d-label:hover,.map3d-label.is-on{background:#17396b;color:#f7f1e3;border-color:#17396b}
