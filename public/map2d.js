@@ -43,22 +43,30 @@
       if (ab !== bb) return ab - bb;
       return parseFloat(a.dataset.y) - parseFloat(b.dataset.y);
     });
-    var DIRS = [[1, 0], [1, 0.55], [1, -0.55], [0, 1], [-1, 0.55], [-1, -0.55], [0, -1], [-1, 0]];
+    /* A label keeps to the side its city is on: Aleppo sits above its pin,
+       everything else below. A name never crosses to the other side of its own
+       dot, so a city further north can never end up reading below one further
+       south, however tight the cluster gets. */
     var STEPS = [7, 13, 20, 29];
     order.forEach(function (el) {
       var pw = el.offsetWidth, ph = el.offsetHeight;
       var x = parseFloat(el.dataset.x) / 100 * w, y = parseFloat(el.dataset.y) / 100 * h;
+      var above = el.dataset.side === 'above';
+      var DIRS = above
+        ? [[1, -0.7], [0, -1], [-1, -0.7], [1, 0], [-1, 0]]
+        : [[1, 0.7], [0, 1], [-1, 0.7], [1, 0], [-1, 0]];
       var cands = [];
       for (var si = 0; si < STEPS.length; si++) {
         for (var di = 0; di < DIRS.length; di++) {
           var ux = DIRS[di][0], uy = DIRS[di][1];
-          var len = Math.sqrt(ux * ux + uy * uy) || 1; ux /= len; uy /= len;
           var bx, by;
-          if (ux > 0.35 && Math.abs(uy) < 0.35) { bx = x + STEPS[si]; by = y - ph / 2; }
-          else if (ux < -0.35 && Math.abs(uy) < 0.35) { bx = x - STEPS[si] - pw; by = y - ph / 2; }
-          else if (Math.abs(ux) < 0.35 && uy > 0) { bx = x - pw / 2; by = y + STEPS[si]; }
-          else if (Math.abs(ux) < 0.35 && uy < 0) { bx = x - pw / 2; by = y - STEPS[si] - ph; }
-          else { bx = x + (ux > 0 ? STEPS[si] : -STEPS[si] - pw); by = y + (uy > 0 ? STEPS[si] : -STEPS[si] - ph); }
+          if (uy === 0) { bx = x + (ux > 0 ? STEPS[si] : -STEPS[si] - pw); by = y - ph / 2; }
+          else {
+            bx = x + (ux > 0 ? STEPS[si] : ux < 0 ? -STEPS[si] - pw : -pw / 2);
+            by = y + (uy > 0 ? STEPS[si] : -STEPS[si] - ph);
+          }
+          if (above && by + ph > y - 2) continue;
+          if (!above && by < y + 2) continue;
           if (bx < 2 || by < 2 || bx + pw > w - 2 || by + ph > h - 2) continue;
           var hit = false;
           for (var j = 0; j < boxes.length; j++) {
@@ -71,7 +79,8 @@
         }
       }
       cands.sort(function (a, b) { return a.d - b.d; });
-      var best = cands.length ? [cands[0].bx, cands[0].by] : [Math.min(Math.max(x + 7, 2), w - pw - 2), Math.min(Math.max(y - ph / 2, 2), h - ph - 2)];
+      var best = cands.length ? [cands[0].bx, cands[0].by]
+        : [Math.min(Math.max(x - pw / 2, 2), w - pw - 2), above ? Math.max(2, y - ph - 7) : Math.min(h - ph - 2, y + 7)];
       boxes.push([best[0], best[1], best[0] + pw, best[1] + ph]);
       el.style.left = best[0] + 'px';
       el.style.top = best[1] + 'px';
