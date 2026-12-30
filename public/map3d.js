@@ -143,8 +143,12 @@
         hiC = new THREE.Color('#9c7f5c'), peakC = new THREE.Color('#7d6449'),
         seaC = new THREE.Color('#a9c3d2'), c = new THREE.Color();
     for (var i = 0; i < pos.count; i++) {
-      var gx = pos.getX(i) + 0.5, gz = pos.getY(i) + 0.5;
-      var e = elev(gx, 1 - gz);
+      /* The plane's local y runs from +DEPTH/2 to -DEPTH/2 and the mesh is rotated
+         -90 degrees about x, so a vertex's world z is -pos.getY(i). zOf is the
+         same coordinate the city pins are placed with, which is what keeps the
+         ground under them. */
+      var gx = pos.getX(i) + 0.5, gz = -pos.getY(i) / DEPTH + 0.5;
+      var e = elev(gx, gz);
       var h = e > 0 ? Math.min(e, 4800) / 4800 : 0;
       pos.setZ(i, e > 0 ? LIFT0 + h * LIFTK : 0);
       if (e <= 0) c.copy(seaC);
@@ -177,13 +181,13 @@
         var k = ix * 4096 + iz;
         if (wmap[k] === undefined) {
           wmap[k] = wverts.length / 3;
-          wverts.push(ix / SEGX - 0.5, (iz / SEGZ - 0.5) * DEPTH, 0.0009);
+          wverts.push(ix / SEGX - 0.5, (0.5 - iz / SEGZ) * DEPTH, 0.0009);
         }
         return wmap[k];
       }
       function isSea(ix, iz) {
-        var gx = ix / SEGX, gz = (iz / SEGZ - 0.5) * DEPTH + 0.5;
-        return elev(gx, 1 - gz) <= 0;
+        /* same derivation as the terrain: row iz is at world z (0.5 - iz/SEGZ) * DEPTH */
+        return elev(ix / SEGX, iz / SEGZ) <= 0;
       }
       for (var wx2 = 0; wx2 < SEGX; wx2++) {
         for (var wz2 = 0; wz2 < SEGZ; wz2++) {
