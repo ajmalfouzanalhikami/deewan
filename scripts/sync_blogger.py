@@ -356,6 +356,7 @@ def import_post(slug, entry):
     for k in ('wordCount', 'commentCount'):
         lines.append(f'{k}: {fm[k]}')
     # carry over fields the sync does not own (narration, scheduling)
+    path = os.path.join(POSTS, slug.replace('/', '-') + '.md')
     old = path if os.path.exists(path) else None
     if old:
         prev = open(old, encoding='utf-8').read()
@@ -364,7 +365,6 @@ def import_post(slug, entry):
             if m:
                 lines.insert(len(lines) - 1, m.group(0))
     lines.append('---')
-    path = os.path.join(POSTS, slug.replace('/', '-') + '.md')
     content = '\n'.join(lines) + '\n' + body + '\n'
     return path, content, fm
 
