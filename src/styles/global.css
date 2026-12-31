@@ -486,7 +486,7 @@ input[type='range'] { width: 100%; accent-color: var(--cobalt); }
 .stat span { font-family: var(--font-body); font-size: .8rem; color: var(--ink-faint); letter-spacing: .08em; }
 
 
-/* ============ phone: 360–860 ============ */
+/* ============ phone: 360-860 ============ */
 .mobile-nav { display: none; }
 @media (max-width: 860px) {
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
@@ -559,7 +559,7 @@ input[type='range'] { width: 100%; accent-color: var(--cobalt); }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ============ പേപ്പർ കറുപ്പ് — the chosen look (theme 12) ============ */
+/* ============ പേപ്പർ കറുപ്പ്, the chosen look (theme 12) ============ */
 :root {
   --cream: #f7f6f3;
   --paper: #ffffff;

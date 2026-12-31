@@ -19,7 +19,7 @@ const vakkom = (series as any).vakkom;
 
 const stats = [
   { n: String(posts.length), l: 'ലേഖനങ്ങൾ' },
-  { n: '2021–2026', l: 'കാലയളവ്' },
+  { n: '2021-2026', l: 'കാലയളവ്' },
   { n: String(labels.length), l: 'വിഷയങ്ങൾ' },
   { n: totalWords.toLocaleString('en-IN'), l: 'വാക്കുകൾ' },
 ];
@@ -118,7 +118,7 @@ const jsonld = {
     <div>
       <div class="eyebrow">എഴുത്തുകാരൻ</div>
       <p style="margin:.2rem 0 0;color:var(--ink-soft)">
-        അജ്മൽ ഫൗസാൻ അൽഹികമി — കേരളത്തിൽ നിന്നുള്ള എഴുത്തുകാരൻ. 2021 മേയ് മുതൽ ഈ കുറിപ്പുകൾ.
+        അജ്മൽ ഫൗസാൻ അൽഹികമി: കേരളത്തിൽ നിന്നുള്ള എഴുത്തുകാരൻ. 2021 മേയ് മുതൽ ഈ കുറിപ്പുകൾ.
         <a href={url('about/')} style="color:var(--cobalt)">എഴുത്തുകാരനെ അറിയൂ →</a>
       </p>
     </div>
@@ -129,7 +129,7 @@ const jsonld = {
     <h2 style="font-size:1.5rem;margin:.4rem 0 1rem">ഒരു പുസ്തകം വലിച്ചെടുക്കൂ</h2>
     <div class="shelf" role="list">
       {labels.map(([label, count], i) => (
-        <a class="book" role="listitem" href={url(`labels/${encodeURIComponent(labelSlug(label))}/`)} title={`${label} — ${count} ലേഖനങ്ങൾ`}>
+        <a class="book" role="listitem" href={url(`labels/${encodeURIComponent(labelSlug(label))}/`)} title={`${label}: ${count} ലേഖനങ്ങൾ`}>
           <span class="pull">{count} ലേഖനങ്ങൾ</span>
           <span class="spine"><span>{label}</span></span>
         </a>

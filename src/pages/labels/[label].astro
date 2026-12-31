@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { label } = Astro.props;
 const posts = (await allPosts()).filter((p) => p.data.labels.includes(label));
 ---
-<Base title={label} description={`${label} — ${posts.length} ലേഖനങ്ങൾ`}>
+<Base title={label} description={`${label}: ${posts.length} ലേഖനങ്ങൾ`}>
   <div class="wrap" style="padding:2.4rem 0 3rem">
     <div class="eyebrow">വിഷയം</div>
     <h1 style="font-size:clamp(1.6rem,4vw,2.4rem);margin:.4rem 0 .6rem">{label}</h1>

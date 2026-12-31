@@ -1,4 +1,4 @@
-/* Deewan — reader behaviour. Everything here is progressive enhancement:
+/* Deewan, reader behaviour. Everything here is progressive enhancement:
    the site reads fine with JavaScript off. */
 (function () {
   'use strict';
@@ -581,7 +581,7 @@
         var s = a.querySelector('span'); if (s) { var old = s.textContent; s.textContent = 'പകർത്തി'; setTimeout(function () { s.textContent = old; }, 1600); }
       } else if (kind === 'wa') {
         e.preventDefault();
-        window.open('https://wa.me/?text=' + encodeURIComponent(t + ' — ' + u), '_blank');
+        window.open('https://wa.me/?text=' + encodeURIComponent(t + ': ' + u), '_blank');
       } else if (kind === 'tg') {
         e.preventDefault();
         window.open('https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t), '_blank');

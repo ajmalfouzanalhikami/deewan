@@ -23,7 +23,7 @@ const {
   opening = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image || url('og-default.png'), Astro.site).href;
 const base = import.meta.env.BASE_URL;
@@ -79,7 +79,7 @@ const base = import.meta.env.BASE_URL;
     {opening && <Opening />}
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href={url('/')} aria-label="ദീവാൻ — ആദ്യ പേജ്">
+        <a class="brand" href={url('/')} aria-label="ദീവാൻ: ആദ്യ പേജ്">
           <span>ദീവാൻ</span><span class="latin">Deewan</span>
         </a>
         <nav class="nav" aria-label="പ്രധാന മെനു">
