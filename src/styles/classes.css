@@ -1,0 +1,17 @@
+/* ============ classes, speeches and the Qur'an gallery ============ */
+.class-list { display: grid; gap: .5rem; }
+.class-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: .8rem .2rem; border-bottom: 1px dashed color-mix(in srgb, var(--line) 65%, transparent);
+}
+.class-row:hover { background: color-mix(in srgb, var(--cobalt) 5%, transparent); }
+.class-title { font-size: 1.02rem; }
+.class-meta { font-size: .76rem; color: var(--ink-faint); white-space: nowrap; }
+.class-paper { margin-top: 1rem; }
+.prose iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 9; height: auto;
+  border: 1px solid var(--line); border-radius: 2px; background: #000;
+  margin: 1.2rem auto;
+}
+.prose .separator, .prose .separator a { display: block; }
+.prose br + br { display: none; }

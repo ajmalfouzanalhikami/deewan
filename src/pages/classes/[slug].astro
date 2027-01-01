@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/classes.css';
+import { url } from '../../lib/site';
+import pages from '../../data/pages.json';
+
+export function getStaticPaths() {
+  return (pages as any[]).map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+const { page } = Astro.props as any;
+---
+<Base title={page.title} description={`${page.title} - ദീവാൻ`}>
+  <div class="wrap-narrow" style="padding:2.2rem 0 .6rem">
+    <div class="eyebrow"><a href={url('classes/')}>ക്ലാസുകളും പ്രസംഗങ്ങളും</a></div>
+    <h1 style="font-size:clamp(1.6rem,3.6vw,2.3rem);margin:.5rem 0 .8rem">{page.title}</h1>
+  </div>
+  <article class="paper class-paper">
+    <div class="prose" set:html={page.body} />
+  </article>
+</Base>

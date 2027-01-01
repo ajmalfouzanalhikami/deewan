@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/classes.css';
+import { url } from '../../lib/site';
+import pages from '../../data/pages.json';
+
+const rows = pages as { slug: string; title: string; iframes: number; images: number }[];
+const total = rows.reduce((s, p) => s + p.iframes, 0);
+---
+<Base title="ക്ലാസുകളും പ്രസംഗങ്ങളും" description="ദീവാനിലെ ക്ലാസുകൾ, പ്രസംഗങ്ങൾ, ഖുതുബകൾ, ഖുർആൻ ഗാലറി.">
+  <div class="wrap-narrow" style="padding:2.4rem 0 1rem">
+    <div class="eyebrow">ശേഖരം</div>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.6rem);margin:.4rem 0 .6rem">ക്ലാസുകളും പ്രസംഗങ്ങളും</h1>
+    <p class="ui" style="color:var(--ink-soft);font-size:.95rem">{rows.length} വിഭാഗങ്ങൾ · {total} വീഡിയോകൾ</p>
+  </div>
+  <div class="wrap-narrow" style="padding-bottom:3rem">
+    <div class="class-list">
+      {rows.map((p) => (
+        <a class="class-row" href={url(`classes/${p.slug}/`)}>
+          <span class="class-title">{p.title}</span>
+          <span class="ui class-meta">{p.iframes ? `${p.iframes} വീഡിയോ` : `${p.images} ചിത്രം`}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
