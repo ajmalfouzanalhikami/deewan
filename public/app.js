@@ -111,7 +111,7 @@
     }
   }
 
-  /* ---------- reveal + ornaments ---------- */
+  /* ---------- reveal ---------- */
   var io = null;
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver(function (es) {
@@ -137,40 +137,6 @@
         firstImg.remove();
         if (wrapP && !wrapP.textContent.trim() && !wrapP.querySelector('img')) wrapP.remove();
       }
-    }
-    // ornaments that draw themselves between sections
-    var ornSvg = '<svg class="ornament" viewBox="0 0 120 26" aria-hidden="true">' +
-      '<line x1="0" y1="13" x2="44" y2="13"/><line x1="76" y1="13" x2="120" y2="13"/>' +
-      '<path d="M60 3 L68 13 L60 23 L52 13 Z"/><circle cx="60" cy="13" r="2.4"/></svg>';
-    var kids = Array.prototype.slice.call(prose.children);
-    var count = 0;
-    kids.forEach(function (el) {
-      if (el.tagName === 'P' || el.tagName === 'DIV') {
-        count++;
-        var prev = el.previousElementSibling;
-        var quiet = el.hasAttribute('data-no-ornament') || (prev && prev.hasAttribute('data-no-ornament'));
-        if (count % 7 === 0 && !quiet) {
-          var d = document.createElement('div');
-          d.innerHTML = ornSvg;
-          var svg = d.firstChild;
-          svg.querySelectorAll('path,circle,line').forEach(function (n) {
-            var len = 0;
-            try { len = n.getTotalLength ? n.getTotalLength() : 0; } catch (e) {}
-            n.style.setProperty('--len', String(Math.ceil(len || 200)));
-          });
-          prose.insertBefore(svg, el);
-        }
-      }
-    });
-    if (D.dataset.motion !== 'none' && 'IntersectionObserver' in window) {
-      var oio = new IntersectionObserver(function (es) {
-        es.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('drawn'); oio.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -12% 0px' });
-      prose.querySelectorAll('.ornament').forEach(function (o) { oio.observe(o); });
-    } else {
-      prose.querySelectorAll('.ornament').forEach(function (o) { o.classList.add('drawn'); });
     }
 
     // drop cap: first grapheme cluster of the first real paragraph
