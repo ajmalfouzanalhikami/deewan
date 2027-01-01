@@ -12,6 +12,4 @@ audioDuration: 16
 wordCount: 20
 commentCount: 0
 ---
-<p>
-
-<figure><img class="post-img" alt="" decoding="async" loading="lazy" src="/deewan/images/90b9c49d33.webp"/><figcaption>(സിയർ 11/262)</figcaption></figure>
+<figure><img class="post-img" alt="" decoding="async" loading="lazy" src="/deewan/images/90b9c49d33.webp"/></figure><p><em>ഇമാം അഹ്മദ് ബ്നു ഹമ്പൽ (റഹി) പറഞ്ഞു:</em></p><p><em>നിന്റെ സഹോദരന് നീ വിട്ടുവീഴ്ചചെയ്തുകൊടുക്കുക. നീ കാരണം നിന്റെ മുസ്‌ലിമായ സഹോദരനെ അല്ലാഹു ശിക്ഷിച്ചാൽ</em> <strong><em>നിനക്കെന്തുപകാരം? </em></strong></p><p>(സിയർ 11/262)</p>
