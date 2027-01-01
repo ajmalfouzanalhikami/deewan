@@ -779,16 +779,16 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 
 /* ============ visit count ============ */
 .visits {
-  display: inline-flex; align-items: baseline; gap: .3rem;
-  font-family: var(--font-ui); font-size: .76rem; letter-spacing: .02em;
+  display: inline-flex; align-items: baseline; gap: .32rem;
+  font-family: var(--font-ui); font-size: .85rem; letter-spacing: .02em;
   color: var(--ink-faint); white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
-  border-radius: 999px; padding: .1rem .5rem; margin-inline-start: .5rem;
+  border-radius: 999px; padding: .13rem .56rem; margin-inline-start: .5rem;
 }
 .visits b { font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-.visits-label { font-size: .68rem; letter-spacing: .04em; }
+.visits-label { font-size: .74rem; letter-spacing: .04em; }
 @media (max-width: 560px) {
-  .visits { font-size: .72rem; padding: .08rem .42rem; margin-inline-start: .3rem; }
+  .visits { font-size: .8rem; padding: .11rem .48rem; margin-inline-start: .3rem; }
   .visits-label { display: none; }
 }
 
