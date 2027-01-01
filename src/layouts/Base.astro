@@ -82,6 +82,9 @@ const base = import.meta.env.BASE_URL;
         <a class="brand" href={url('/')} aria-label="ദീവാൻ: ആദ്യ പേജ്">
           <span>ദീവാൻ</span><span class="latin">Deewan</span>
         </a>
+        <span class="visits" data-visits data-base="14691" title="14,691 സന്ദർശനങ്ങൾ">
+          <b>14.7k</b><span class="visits-label">വിസിറ്റ്</span>
+        </span>
         <nav class="nav" aria-label="പ്രധാന മെനു">
           <a class="hide-sm" href={url('archive/')}>ലേഖനങ്ങൾ</a>
           <a class="hide-sm" href={url('library/')}>ശേഖരം</a>
@@ -146,6 +149,35 @@ const base = import.meta.env.BASE_URL;
     </nav>
     <Settings />
     <script src={url('app.js')} defer></script>
+    <script is:inline>
+      /* The visit count: the blog's own total of 14,691 when the site went up,
+         plus one for every page load since, kept in a counter that lives
+         outside this static site so the number survives a rebuild. */
+      (function () {
+        var el = document.querySelector('[data-visits]');
+        if (!el) return;
+        var base = parseInt(el.getAttribute('data-base') || '0', 10);
+        var out = el.querySelector('b');
+        function fmt(n) {
+          if (n >= 100000) return Math.round(n / 1000) + 'k';
+          if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+          return n.toLocaleString('en-IN');
+        }
+        function show(n) {
+          if (!out || !(n > 0)) return;          /* never blank, never a zero */
+          out.textContent = fmt(n);
+          el.title = n.toLocaleString('en-IN') + ' സന്ദർശനങ്ങൾ';
+        }
+        function tick() {
+          fetch('https://abacus.jasoncameron.dev/hit/deewan-ajf2027/visits', { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (d && typeof d.value === 'number') show(base + d.value); })
+            .catch(function () {});
+        }
+        if (document.readyState === 'complete') tick();
+        else window.addEventListener('load', tick);
+      })();
+    </script>
     <div id="map-src" hidden data-3d={url('map3d.js')} data-2d={url('map2d.js')}></div>
     <script is:inline>
       /* Load a map engine only on the page that actually carries that map. */
