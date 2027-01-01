@@ -7,7 +7,7 @@ export const GET: APIRoute = async (ctx) => {
   const labels = labelCounts(posts);
   const origin = ctx.site ?? new URL('https://ajmalfouzanalhikami.github.io');
   const abs = (p: string) => new URL(p, origin).href;
-  const urls: string[] = [url('/'), url('start/'), url('archive/'), url('library/'), url('labels/'), url('search/'), url('about/')];
+  const urls: string[] = [url('/'), url('archive/'), url('library/'), url('labels/'), url('search/'), url('about/')];
   // The label pages are filed under the slug, not the raw name: a label with a
   // '/' in it lives at U+2215 in the URL, so encoding the raw name pointed the
   // sitemap at a 404 for every such label.
