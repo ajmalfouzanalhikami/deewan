@@ -55,7 +55,7 @@ const jsonld = {
   <article data-slug={d.slug}>
     <header class="article-head">
       <div class="inner">
-        <p class="article-line"><time datetime={d.date}>{mlDate(d.date)}</time> · {minutes} മിനിറ്റ്</p>
+        <p class="article-line"><span class="stamp"><time datetime={d.date}>{mlDate(d.date)}</time><i aria-hidden="true">·</i><span>{minutes} മിനിറ്റ്</span></span></p>
         <h1>{title}</h1>
         {d.labels.length > 0 && (
           <div class="article-labels">

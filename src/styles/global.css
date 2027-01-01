@@ -801,3 +801,19 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 }
 .article-line time { font-variant-numeric: tabular-nums; }
 .article-labels { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-top: .9rem; }
+
+/* ============ the date and reading time, as one quiet pill ============ */
+/* The same element in an archive row and above an article title. */
+.stamp {
+  display: inline-flex; align-items: center; gap: .32rem;
+  font-family: var(--font-ui); font-size: .7rem; letter-spacing: .02em; color: var(--ink-faint);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--paper) 65%, transparent);
+  border-radius: 999px; padding: .1rem .52rem .12rem; white-space: nowrap;
+}
+.stamp i { font-style: normal; color: color-mix(in srgb, var(--ink-faint) 65%, transparent); }
+.stamp time { font-variant-numeric: tabular-nums; }
+.arch-text .stamp { align-self: flex-start; margin-bottom: .15rem; }
+@media (max-width: 780px) {
+  .stamp { font-size: .66rem; padding: .08rem .46rem .1rem; }
+}

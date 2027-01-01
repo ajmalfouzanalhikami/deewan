@@ -32,9 +32,8 @@ const pictured = posts.filter((p) => p.data.cover).length;
                 )}
               </span>
               <span class="arch-text">
-                <time>{mlDate(p.data.date)}</time>
+                <span class="stamp"><time datetime={p.data.date}>{mlDate(p.data.date)}</time><i aria-hidden="true">·</i><span>{meta(p).minutes} മിനിറ്റ്</span></span>
                 <span class="arch-title">{displayTitle(p.data.title, p.data.date)}</span>
-                <span class="arch-meta">{meta(p).minutes} മിനിറ്റ് വായന</span>
               </span>
             </a>
           ))}
