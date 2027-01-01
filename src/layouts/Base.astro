@@ -86,7 +86,6 @@ const base = import.meta.env.BASE_URL;
           <b>14.7k</b><span class="visits-label">വിസിറ്റ്</span>
         </span>
         <nav class="nav" aria-label="പ്രധാന മെനു">
-          <a class="hide-sm" href={url('start/')}>തുടങ്ങുക</a>
           <a class="hide-sm" href={url('archive/')}>ലേഖനങ്ങൾ</a>
           <a class="hide-sm" href={url('library/')}>ശേഖരം</a>
           <a class="hide-sm" href={url('labels/')}>വിഷയങ്ങൾ</a>
@@ -131,10 +130,6 @@ const base = import.meta.env.BASE_URL;
       </div>
     </footer>
     <nav class="mobile-nav" aria-label="ഫോൺ മെനു">
-      <a href={url('start/')} aria-current={Astro.url.pathname.startsWith(url('start/')) ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 12 4l7 15"></path><path d="M8.5 13h7"></path></svg>
-        <span>തുടങ്ങുക</span>
-      </a>
       <a href={url('archive/')} aria-current={Astro.url.pathname.startsWith(url('archive/')) ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11"></path></svg>
         <span>എല്ലാം</span>
