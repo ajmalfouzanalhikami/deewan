@@ -42,6 +42,7 @@ const fallbackRelated = posts
   .slice(idx + 1, idx + 4);
 const rel = related.concat(fallbackRelated).slice(0, 3);
 
+const postKey = 'post-' + d.slug.replace(/[^A-Za-z0-9_.-]/g, '-');
 const canonical = new URL(url(`${d.slug}/`), Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -137,6 +138,15 @@ const jsonld = {
     </section>
 
   </article>
+
+  <script is:inline define:vars={{ postKey }}>
+    /* one read for this article, in the same counter the site already uses */
+    (function () {
+      try {
+        fetch('https://abacus.jasoncameron.dev/hit/deewan-ajf2027/' + encodeURIComponent(postKey), { cache: 'no-store' }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
 
   <div id="quote-fab" role="button" tabindex="0">ഉദ്ധരണി കാർഡ്</div>
   <div id="quote-preview" role="dialog" aria-label="ഉദ്ധരണി കാർഡ്">
