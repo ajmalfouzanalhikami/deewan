@@ -113,6 +113,7 @@ const THEME_FOR = {
   '2022/01/blog-post': 'clay', '2022/01/blog-post_30': 'plum', '2022/01/blog-post_52': 'slate',
   '2022/01/m': 'bottle', '2022/02/blog-post_6': 'chestnut', '2022/03/blog-post_14': 'moss',
   '2022/03/blog-post_25': 'ash', '2026/10/blog-post_22': 'deepterra', '2026/12/blog-post_23': 'plumdark',
+  '2026/12/blog-post_30': 'nightblue',
 };
 
 // ---------------------------------------------------------------------------
@@ -329,6 +330,7 @@ const PLAN = {
   '2022/03/blog-post_25': { m: 'page',  g: 'rules', s: 'l', m2: 'quill' }, // Mappila proverbs
   '2026/10/blog-post_22': { m: 'stele', g: 'dots',  s: 'r', m2: 'page' }, // the son of Mabrouka Khafaji
   '2026/12/blog-post_23': { m: 'chainbroken', g: 'star', s: 'l' }, // the silence broken
+  '2026/12/blog-post_30': { m: 'route', g: 'rules', s: 'l', label: 'യുദ്ധഭൂമി · 1258–1260' }, // the Mongol road to Ain Jalut
 };
 
 const planFor = (slug) => PLAN[slug] || { m: 'arch', g: 'none', s: 'l' };
@@ -495,7 +497,7 @@ const tmpTile = '/tmp/deewan-tile.html';
 for (const post of targets) {
   const theme = THEMES[THEME_FOR[post.slug]] || THEMES.vakkom;
   const plan = planFor(post.slug);
-  const html = head() + (theme.najdi ? najdiCard({ ...post, plan }) : card({ ...post, theme, plan })) + '</body></html>';
+  const html = head() + (theme.najdi ? najdiCard({ ...post, plan, label: plan.label || post.label }) : card({ ...post, theme, plan, label: plan.label || post.label })) + '</body></html>';
   await writeFile(tmpCard, html, 'utf8');
   const file = join(OUT, post.slug.replace(/\//g, '-') + '.png');
   await run(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
