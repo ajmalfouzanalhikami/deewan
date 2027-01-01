@@ -38,6 +38,8 @@ const channels = [
       <p>2021 മേയ് മുതൽ ദീവാൻ എന്ന ബ്ലോഗിൽ ചരിത്രം, ജീവചരിത്രം, വായന, യാത്ര എന്നിവയെക്കുറിച്ച് മലയാളത്തിൽ എഴുതുന്നു; ഇംഗ്ലീഷിലും ലേഖനങ്ങൾ എഴുതിയിട്ടുണ്ട്.</p>
     </div>
 
+    <p class="chan-hint">താഴെ പറയുന്ന പ്രൊഫൈലുകളിൽ അദ്ദേഹത്തെ ഫോളോ ചെയ്യാം.</p>
+
     <nav class="chan-row" aria-label="ചാനലുകൾ">
       {channels.map((c) => (
         <a class="chan" href={c.href} target="_blank" rel="me noopener noreferrer" aria-label={c.name} title={c.name}>
@@ -64,9 +66,13 @@ const channels = [
 
   </div>
   <style>
+    .chan-hint {
+      font-family: var(--font-ui); font-size: .7rem; letter-spacing: .01em;
+      color: var(--ink-soft); line-height: 1.5; margin: 1.7rem 0 0;
+    }
     .chan-row {
       display: flex; align-items: flex-start; gap: .55rem;
-      margin: 1.9rem 0 0; flex-wrap: nowrap;
+      margin: .5rem 0 0; flex-wrap: nowrap;
     }
     .chan {
       display: flex; flex-direction: column; align-items: center; gap: .42rem;
