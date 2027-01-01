@@ -33,6 +33,7 @@ const all = args.includes('--all');
 const listOnly = args.includes('--list');
 const apply = args.includes('--apply');
 const redo = String(opt('redo', '')).split(',').map((x) => x.trim()).filter(Boolean);
+const phone = args.includes('--phone'); /* the same card without its label, for narrow screens */
 
 function frontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -426,7 +427,7 @@ function najdiCard({ title, label, plan }) {
   </svg>
   ${second}
   <div style="position:absolute; left:520px; right:76px; top:120px; bottom:150px; display:flex; flex-direction:column; justify-content:center;">
-    <div class="ui" style="position:static; font-size:22px; letter-spacing:.02em; color:${N.soft}; margin-bottom:18px;">${label}</div>
+    ${label ? `<div class="ui" style="position:static; font-size:22px; letter-spacing:.02em; color:${N.soft}; margin-bottom:18px;">${label}</div>` : ''}
     <div class="t" data-fit="1" data-band="260" data-max="52" data-limit="634" style="position:static; font-size:52px; line-height:1.5; color:${N.brown};">
       <span style="background:${N.gold}; box-decoration-break:clone; -webkit-box-decoration-break:clone; padding:1px 18px; border-radius:5px; box-shadow:0 2px 0 ${N.goldEdge} inset;">${titleHtml(title)}</span>
     </div>
@@ -459,7 +460,7 @@ function card({ title, label, theme, plan }) {
   ${second}
   <div class="ui" style="${left ? 'left:556px;' : 'left:96px;'} top:120px; font-size:20px; letter-spacing:.44em; color:${alpha(theme.text, 0.5)};">DEEWAN</div>
   <div style="position:absolute; ${textL} top:150px; bottom:170px; display:flex; flex-direction:column; justify-content:center;">
-    <div class="ui" style="position:static; font-size:22px; letter-spacing:.04em; color:${alpha(theme.text, 0.72)}; margin-bottom:16px;">${label}</div>
+    ${label ? `<div class="ui" style="position:static; font-size:22px; letter-spacing:.04em; color:${alpha(theme.text, 0.72)}; margin-bottom:16px;">${label}</div>` : ''}
     <div class="t" data-fit="1" data-band="340" data-max="60" data-limit="${left ? 598 : 584}" style="position:static; font-size:58px; line-height:1.46; color:${theme.text};">${titleHtml(title)}</div>
   </div>
   <div class="ui" style="${left ? 'left:556px;' : 'left:96px;'} bottom:150px; font-size:21px; letter-spacing:.02em; color:${alpha(theme.text, 0.85)};">അജ്മൽ ഫൗസാൻ അൽഹികമി</div>
@@ -497,12 +498,14 @@ const tmpTile = '/tmp/deewan-tile.html';
 for (const post of targets) {
   const theme = THEMES[THEME_FOR[post.slug]] || THEMES.vakkom;
   const plan = planFor(post.slug);
-  const html = head() + (theme.najdi ? najdiCard({ ...post, plan, label: plan.label || post.label }) : card({ ...post, theme, plan, label: plan.label || post.label })) + '</body></html>';
+  const label = phone ? '' : plan.label || post.label;
+  const html = head() + (theme.najdi ? najdiCard({ ...post, plan, label }) : card({ ...post, theme, plan, label })) + '</body></html>';
   await writeFile(tmpCard, html, 'utf8');
-  const file = join(OUT, post.slug.replace(/\//g, '-') + '.png');
+  const file = join(OUT, post.slug.replace(/\//g, '-') + (phone ? '-phone' : '') + '.png');
   await run(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
     '--allow-file-access-from-files', `--window-size=${W},${H}`,
     `--screenshot=${file}`, '--virtual-time-budget=4000', `file://${tmpCard}`]);
+  if (phone) { console.log(`phone ${file}`); continue; }
   await writeFile(tmpTile, tile({ theme, plan }), 'utf8');
   const thumb = join(OUT, 'thumbs', post.slug.replace(/\//g, '-') + '.png');
   await run(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',

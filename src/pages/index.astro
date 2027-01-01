@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { url, mlDate, displayTitle, SITE, plain, labelSlug } from '../lib/site';
 import { allPosts, labelCounts, byYear, meta, thumb } from '../lib/posts';
+import { existsSync } from 'node:fs';
 import series from '../data/series.json';
 import pickData from '../data/featured.json';
 import popular from '../data/popular.json';
@@ -17,6 +18,12 @@ const withCover = posts.filter((p) => p.data.cover);
 const picked = pickData.slug ? posts.find((p) => p.data.slug === pickData.slug) : undefined;
 const featured = picked ?? posts[0];
 const heroCover = featured.data.cover || withCover[0]?.data.cover || '';
+/* A drawn card carries its label in the picture, which is unreadable below a
+   wide desktop. When a label-free cut of it exists, narrow screens get that one. */
+const heroCard = featured.data.cover.includes('/cards/')
+  ? `cards/${featured.data.slug.replace(/\//g, '-')}-phone.png`
+  : '';
+const heroCardPhone = heroCard && existsSync(`public/${heroCard}`) ? url(heroCard) : '';
 const latest = posts.filter((p) => p.data.slug !== featured.data.slug).slice(0, 4);
 const longform = [...posts].sort((a, b) => b.data.wordCount - a.data.wordCount).slice(0, 2);
 /* Most read: written by scripts/popular.mjs before each build. Empty means
@@ -65,9 +72,10 @@ const jsonld = {
         </div>
       </div>
       {heroCover && (
-        <a class="hero-cover" href={url(`${featured.data.slug}/`)}>
+        <picture class="hero-cover">
+          {heroCardPhone && <source media="(max-width: 1299px)" srcset={heroCardPhone} />}
           <img src={heroCover} alt={displayTitle(featured.data.title, featured.data.date)} width="1200" height="900" fetchpriority="high" />
-        </a>
+        </picture>
       )}
     </div>
   </section>
