@@ -228,6 +228,11 @@ def restore_site_only(body_html, blocks):
     return str(soup)
 
 
+def canonical(body_html):
+    """The body as BeautifulSoup serialises it, for comparing two of them."""
+    return str(BeautifulSoup(body_html, 'html.parser'))
+
+
 def tidy_blocks(body_html):
     """The article pages expect an image to be its own figure and paragraphs to
     be flat; Blogger sometimes nests one inside the other. Structure only, not
@@ -401,13 +406,22 @@ def import_post(slug, entry):
     # blocks the site added (a map, a timeline) are not on Blogger, so they are
     # carried across instead of being replaced by what the blog returns
     here = os.path.join(POSTS, slug.replace('/', '-') + '.md')
+    old_body = None
     if os.path.exists(here):
         _, old_body = read_frontmatter(here)
         body = restore_site_only(body, site_only_blocks(old_body))
     body = tidy_blocks(body)
-    # his rule: no em dash, a gloss reads as a comma, a range keeps a hyphen.
-    # The same function the one-off pass used, so a re-import cannot undo it.
-    body = apply_to_html(body)
+    # A re-import that finds nothing new must leave the file alone: a sync that
+    # restyles a page he has not touched is a change he cannot account for. So
+    # the body is compared with what is on disk, and the style pass only runs
+    # when something actually came in.
+    if old_body is not None and tidy_blocks(old_body) == body:
+        body = old_body
+    else:
+        # his rule: no em dash and no en dash, a gloss reads as a comma, a
+        # numeral range keeps a plain hyphen. The same function the one-off pass
+        # used, so a re-import cannot undo it. A plain hyphen is left alone.
+        body = apply_to_html(body)
     text = plain(html)
     cut = text[:240]
     sp = cut.rfind(' ')
