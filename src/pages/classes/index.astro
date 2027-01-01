@@ -18,7 +18,9 @@ const total = rows.reduce((s, p) => s + p.iframes, 0);
       {rows.map((p) => (
         <a class="class-row" href={url(`classes/${p.slug}/`)}>
           <span class="class-title">{p.title}</span>
-          <span class="ui class-meta">{p.iframes ? `${p.iframes} വീഡിയോ` : `${p.images} ചിത്രം`}</span>
+          {(p.iframes || p.images) > 0 && (
+            <span class="ui class-meta">{p.iframes ? `${p.iframes} വീഡിയോ` : `${p.images} ചിത്രം`}</span>
+          )}
         </a>
       ))}
     </div>
