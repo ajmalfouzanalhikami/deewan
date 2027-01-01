@@ -55,7 +55,12 @@ jobs:
       #    Runs after the artifact is uploaded: a push problem can never cost the deploy.
       - name: Commit new posts
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          # Ask the same question the commit answers: is there anything new in the
+          # four paths this step commits? A whole-tree check was the bug - the sync
+          # leaves scripts/__pycache__ behind, so the tree read as dirty on every
+          # run while those paths held nothing, the commit then failed with
+          # "nothing added", and the job went red before it could deploy.
+          if [ -z "$(git status --porcelain -- src/content src/data public/images public/og)" ]; then
             echo "No new or edited posts. Nothing to commit."
             exit 0
           fi
@@ -63,7 +68,9 @@ jobs:
           git config user.email "deewan-sync@users.noreply.github.com"
           git add -A src/content src/data public/images public/og
           git commit -m "sync: import from Blogger $(date -u +%Y-%m-%d)"
-          git push
+          # Name the branch: a checkout can sit on a detached HEAD, where a bare
+          # push fails.
+          git push origin HEAD:main
 
   deploy:
     needs: build

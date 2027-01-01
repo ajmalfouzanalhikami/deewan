@@ -4,3 +4,4 @@ dist/
 raw/
 .DS_Store
 public/thumbs/
+__pycache__/
