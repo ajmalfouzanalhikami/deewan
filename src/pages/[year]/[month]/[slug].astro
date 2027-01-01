@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '../../../lib/site';
-import { allPosts, render } from '../../../lib/posts';
+import { allPosts, render, thumb } from '../../../lib/posts';
 import VoicePlayer from '../../../components/VoicePlayer.astro';
 
 export async function getStaticPaths() {
@@ -27,11 +27,20 @@ const older = idx < posts.length - 1 ? posts[idx + 1] : null;
 const strip = (h: string) =>
   h.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
 
-const related = posts
-  .filter((p) => p.data.slug !== d.slug && p.data.labels.some((l) => d.labels.includes(l)))
-  .slice(0, 3);
-const fallbackRelated = posts.filter((p) => p.data.slug !== d.slug).slice(idx + 1, idx + 4);
-const rel = (related.length ? related : fallbackRelated).slice(0, 3);
+/* Related: how many labels they share, then the same year, then the newer one.
+   Posts that share nothing are only used to fill the row, never to invent a link. */
+const rank = (p: any) =>
+  p.data.labels.filter((l: string) => d.labels.includes(l)).length * 2 +
+  (p.data.date.slice(0, 4) === d.date.slice(0, 4) ? 1 : 0);
+const ranked = posts
+  .filter((p) => p.data.slug !== d.slug)
+  .map((p) => ({ p, s: rank(p) }))
+  .sort((a, b) => b.s - a.s || (a.p.data.date < b.p.data.date ? 1 : -1));
+const related = ranked.filter((x) => x.s > 0).slice(0, 3).map((x) => x.p);
+const fallbackRelated = posts
+  .filter((p) => p.data.slug !== d.slug && !related.includes(p))
+  .slice(idx + 1, idx + 4);
+const rel = related.concat(fallbackRelated).slice(0, 3);
 
 const canonical = new URL(url(`${d.slug}/`), Astro.site).href;
 const jsonld = {
@@ -112,9 +121,12 @@ const jsonld = {
       <div class="eyebrow">ബന്ധപ്പെട്ടത്</div>
       <div class="related-grid" style="margin-top:.8rem">
         {rel.map((p) => (
-          <a class="card" href={url(`${p.data.slug}/`)}>
-            <div class="title" style="font-size:.98rem">{displayTitle(p.data.title, p.data.date)}</div>
-            <div class="meta">{mlDate(p.data.date)}</div>
+          <a class="card img" href={url(`${p.data.slug}/`)}>
+            {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" width="480" height="360" loading="lazy" /></div>}
+            <div class="body">
+              <div class="title" style="font-size:.98rem">{displayTitle(p.data.title, p.data.date)}</div>
+              <div class="meta">{mlDate(p.data.date)}</div>
+            </div>
           </a>
         ))}
       </div>
