@@ -89,7 +89,6 @@ const base = import.meta.env.BASE_URL;
           <a class="hide-sm" href={url('archive/')}>ലേഖനങ്ങൾ</a>
           <a class="hide-sm" href={url('library/')}>ശേഖരം</a>
           <a class="hide-sm" href={url('labels/')}>വിഷയങ്ങൾ</a>
-          <a class="hide-sm" href={url('classes/')}>ക്ലാസുകൾ</a>
           <a href={url('search/')} class="icon" aria-label="തിരയുക">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
             <span class="hide-sm">തിരയുക</span>
@@ -120,7 +119,6 @@ const base = import.meta.env.BASE_URL;
           <a href={url('archive/')}>എല്ലാ ലേഖനങ്ങളും</a>
           <a href={url('library/')}>ശേഖരവും പരമ്പരകളും</a>
           <a href={url('labels/')}>വിഷയങ്ങൾ</a>
-          <a href={url('classes/')}>ക്ലാസുകളും പ്രസംഗങ്ങളും</a>
           <a href={url('about/')}>എഴുത്തുകാരൻ</a>
         </div>
         <div>
@@ -139,10 +137,6 @@ const base = import.meta.env.BASE_URL;
       <a href={url('labels/')} aria-current={Astro.url.pathname.startsWith(url('labels/')) ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11l6 5-6 5H3z"></path></svg>
         <span>വിഷയങ്ങൾ</span>
-      </a>
-      <a href={url('classes/')} aria-current={Astro.url.pathname.startsWith(url('classes/')) ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>
-        <span>ക്ലാസുകൾ</span>
       </a>
       <a href={url('search/')} aria-current={Astro.url.pathname.startsWith(url('search/')) ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
