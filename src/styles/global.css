@@ -791,3 +791,13 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
   .visits { font-size: .72rem; padding: .08rem .42rem; margin-inline-start: .3rem; }
   .visits-label { display: none; }
 }
+
+/* ============ the article's own line: date and reading time ============ */
+/* The same treatment the archive listing gives a post, carried into the
+   article head: one quiet line, UI type, the listing's Malayalam date. */
+.article-line {
+  font-family: var(--font-ui); font-size: .76rem; letter-spacing: .04em;
+  color: var(--ink-faint); margin: 0 0 .5rem;
+}
+.article-line time { font-variant-numeric: tabular-nums; }
+.article-labels { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-top: .9rem; }

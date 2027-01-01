@@ -55,14 +55,13 @@ const jsonld = {
   <article data-slug={d.slug}>
     <header class="article-head">
       <div class="inner">
-        <div class="eyebrow">{mlDate(d.date)}</div>
+        <p class="article-line"><time datetime={d.date}>{mlDate(d.date)}</time> · {minutes} മിനിറ്റ്</p>
         <h1>{title}</h1>
-        <div class="article-meta">
-          <span>{minutes} മിനിറ്റ് വായന</span>
-          <span>·</span>
-          <span>{d.wordCount.toLocaleString('en-IN')} വാക്കുകൾ</span>
-          {d.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
-        </div>
+        {d.labels.length > 0 && (
+          <div class="article-labels">
+            {d.labels.map((l) => <a class="tag" href={url(`labels/${encodeURIComponent(labelSlug(l))}/`)}>{l}</a>)}
+          </div>
+        )}
         {d.audio && <VoicePlayer src={d.audio} seconds={d.audioDuration} />}
         <ReadingControls />
         <div class="article-tools">
