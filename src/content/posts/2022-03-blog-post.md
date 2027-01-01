@@ -5,7 +5,7 @@ updated: "2022-03-21T12:05:02.528+05:30"
 labels: ["ജീവചരിത്രം", "വക്കം മൗലവി (റഹി)"]
 slug: "2022/03/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2022/03/blog-post.html"
-cover: ""
+cover: "/deewan/cards/2022-03-blog-post.png"
 excerpt: "ഇസ്ലാമിന്റെ പ്രതിരോധനിരയിൽ പ്രവാചക കാലഘട്ടം മുതൽ വിമർശനങ്ങളെ സധീരം നേരിട്ട മതമാണ് ഇസ്ലാം. തെറ്റിദ്ധാരണ മൂലമോ അജ്ഞത മൂലമോ ഇസ്ലാമിനെ വിമർശിക്കുന്നവർക്ക് വ്യക്തമായ മറുപടി നൽകൽ മുസ്‌ലിംകളുടെ ബാധ്യതയാണ്.ആ ബാധ്യത മനസ്സിലാക്കി ഇസ്‌ലാമിന്റെ…"
 audio: "/deewan/audio/2022-03-blog-post.mp3"
 audioDuration: 156

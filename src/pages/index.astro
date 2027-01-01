@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url, mlDate, displayTitle, SITE, plain, labelSlug } from '../lib/site';
-import { allPosts, labelCounts, byYear, meta } from '../lib/posts';
+import { allPosts, labelCounts, byYear, meta, thumb } from '../lib/posts';
 import series from '../data/series.json';
 
 const posts = await allPosts();
@@ -61,8 +61,6 @@ const jsonld = {
     </div>
   </section>
 
-  <div class="wrap"><div class="rule-orn"><span>❋</span></div></div>
-
   <section class="wrap">
     <div class="bento">
       <article class="card c-4 reveal">
@@ -87,7 +85,7 @@ const jsonld = {
 
       {longform.map((p) => (
         <a class="card img c-3 reveal" href={url(`${p.data.slug}/`)}>
-          {p.data.cover && <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" loading="lazy" /></div>}
           <div class="body">
             <div class="eyebrow">ദീർഘലേഖനം · {meta(p).minutes} മിനിറ്റ്</div>
             <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
@@ -161,7 +159,7 @@ const jsonld = {
     <div class="grid-posts" style="margin-top:1rem">
       {posts.slice(0, 9).map((p) => (
         <a class="card img" href={url(`${p.data.slug}/`)}>
-          {p.data.cover && <div class="thumb"><img src={p.data.cover} alt="" loading="lazy" /></div>}
+          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" loading="lazy" /></div>}
           <div class="body">
             <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
             <div class="meta">{mlDate(p.data.date)} · {meta(p).minutes} മിനിറ്റ്</div>

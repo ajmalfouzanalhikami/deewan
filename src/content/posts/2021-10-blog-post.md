@@ -5,7 +5,7 @@ updated: "2021-10-14T12:45:07.861+05:30"
 labels: ["വിശ്വാസവും ആചാരവും", "ജുമുഅ", "ഫത്‌വകൾ", "ശൈഖ് ഇബ്നു ബാസ് (റഹി)"]
 slug: "2021/10/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2021/10/blog-post.html"
-cover: ""
+cover: "/deewan/cards/2021-10-blog-post.png"
 excerpt: "ശൈഖ് ഇബ്നു ബാസ് (റഹി ) പറയുന്നു : ജുമുഅ ദിവസത്തെ സുന്നത്തായ കുളി ലഭിക്കണമെങ്കിൽ പുലരി ഉദിച്ചതിനു. .ശേഷം തന്നെ കുളിക്കണം (ഫത്‌വ 10/172) ‏…"
 wordCount: 20
 commentCount: 0

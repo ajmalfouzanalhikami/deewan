@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import { url, mlDate, displayTitle, readingTime, SITE, plain, labelSlug } from '../../../lib/site';
 import { allPosts, render } from '../../../lib/posts';
 import VoicePlayer from '../../../components/VoicePlayer.astro';
-import ReadingControls from '../../../components/ReadingControls.astro';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -63,7 +62,6 @@ const jsonld = {
           </div>
         )}
         {d.audio && <VoicePlayer src={d.audio} seconds={d.audioDuration} />}
-        <ReadingControls />
         <div class="article-tools">
           <button class="tool" type="button" data-focus-btn aria-pressed="false" title="ശ്രദ്ധാകേന്ദ്രീകരണ മോഡ്">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
@@ -87,8 +85,9 @@ const jsonld = {
         </p>
       </div>
       {d.cover && (
-        <div class="article-cover">
-          <img src={d.cover} alt="" width="1500" height="1000" fetchpriority="high" />
+        <div class:list={['article-cover', d.cover.includes('/cards/') && 'article-cover-card']}>
+          <img src={d.cover} alt="" width={d.cover.includes('/cards/') ? 1200 : 1500}
+               height={d.cover.includes('/cards/') ? 1500 : 1000} fetchpriority="high" />
         </div>
       )}
     </header>

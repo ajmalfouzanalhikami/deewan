@@ -5,7 +5,7 @@ updated: "2026-11-08T20:41:21.057+05:30"
 labels: ["ചരിത്രം"]
 slug: "2026/11/blog-post"
 bloggerUrl: "https://deewanbyfouzan.blogspot.com/2026/11/blog-post.html"
-cover: ""
+cover: "/deewan/cards/2026-11-blog-post.png"
 excerpt: "ഹിജ്റ രണ്ടാം നൂറ്റാണ്ട്. സ്ഥലം മക്ക. ഒരു മനുഷ്യൻ പ്രാർത്ഥിക്കുന്നത് കേട്ടാണ് ആ വഴിപോയ ഒരു സ്ത്രീ തിരിഞ്ഞുനോക്കിയത്. മനമുരുകി, കണ്ണീരോടെ നാഥനിലേക്ക് കൈകളുയർത്തി ആ മനുഷ്യൻ അത്യധികം വിനീതമായി തേടുകയായിരുന്നു: «اللَّهُمَّ أَعْتِقْ رَقَبَتِي…"
 audio: "/deewan/audio/2026-11-blog-post.mp3"
 audioDuration: 347

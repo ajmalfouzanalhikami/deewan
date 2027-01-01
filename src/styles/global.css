@@ -817,3 +817,11 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 @media (max-width: 780px) {
   .stamp { font-size: .66rem; padding: .08rem .46rem .1rem; }
 }
+
+/* A drawn card is 4:5. In a fixed-ratio frame it is shown whole, on its own
+   field, rather than cropped: cropping a card cuts its title off. */
+.thumb img[src*="/cards/"], .hero-cover img[src*="/cards/"],
+.card.img .thumb img[src*="/cards/"] { object-fit: contain; }
+.thumb:has(img[src*="/cards/"]), .hero-cover:has(img[src*="/cards/"]) { background: #17396b; }
+.article-cover-card { width: min(100% - 2rem, 34rem); background: #17396b; }
+.article-cover-card img { height: auto; max-height: none; object-fit: contain; }
