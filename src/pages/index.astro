@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { url, mlDate, displayTitle, SITE, plain, labelSlug } from '../lib/site';
 import { allPosts, labelCounts, byYear, meta, thumb } from '../lib/posts';
 import series from '../data/series.json';
+import pickData from '../data/featured.json';
 
 const posts = await allPosts();
 const labels = labelCounts(posts);
@@ -10,9 +11,12 @@ const years = byYear(posts);
 const totalWords = posts.reduce((s, p) => s + p.data.wordCount, 0);
 
 const withCover = posts.filter((p) => p.data.cover);
-const featured = posts[0];
+/* The featured post is his pick, one slug in src/data/featured.json.
+   Empty or unknown slug falls back to the newest post, as before. */
+const picked = pickData.slug ? posts.find((p) => p.data.slug === pickData.slug) : undefined;
+const featured = picked ?? posts[0];
 const heroCover = featured.data.cover || withCover[0]?.data.cover || '';
-const latest = posts.slice(1, 5);
+const latest = posts.filter((p) => p.data.slug !== featured.data.slug).slice(0, 4);
 const longform = [...posts].sort((a, b) => b.data.wordCount - a.data.wordCount).slice(0, 2);
 const seriesList = Object.entries(series as Record<string, any>);
 const vakkom = (series as any).vakkom;
@@ -44,7 +48,7 @@ const jsonld = {
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">പുതിയത് · {mlDate(featured.data.date)}</div>
+        <div class="eyebrow">{picked ? 'തിരഞ്ഞെടുത്തത്' : 'പുതിയത്'} · {mlDate(featured.data.date)}</div>
         <h1><a href={url(`${featured.data.slug}/`)}>{displayTitle(featured.data.title, featured.data.date)}</a></h1>
         <p class="lede">{plain(featured.data.excerpt, 220)}</p>
         <div class="hero-meta">
@@ -54,8 +58,8 @@ const jsonld = {
         </div>
       </div>
       {heroCover && (
-        <a class="hero-cover" href={url(`${featured.data.slug}/`)} aria-hidden="true" tabindex="-1">
-          <img src={heroCover} alt="" width="1200" height="900" fetchpriority="high" />
+        <a class="hero-cover" href={url(`${featured.data.slug}/`)}>
+          <img src={heroCover} alt={displayTitle(featured.data.title, featured.data.date)} width="1200" height="900" fetchpriority="high" />
         </a>
       )}
     </div>
@@ -85,7 +89,7 @@ const jsonld = {
 
       {longform.map((p) => (
         <a class="card img c-3 reveal" href={url(`${p.data.slug}/`)}>
-          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" loading="lazy" /></div>}
+          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" width="480" height="360" loading="lazy" /></div>}
           <div class="body">
             <div class="eyebrow">ദീർഘലേഖനം · {meta(p).minutes} മിനിറ്റ്</div>
             <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
@@ -159,7 +163,7 @@ const jsonld = {
     <div class="grid-posts" style="margin-top:1rem">
       {posts.slice(0, 9).map((p) => (
         <a class="card img" href={url(`${p.data.slug}/`)}>
-          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" loading="lazy" /></div>}
+          {p.data.cover && <div class="thumb"><img src={thumb(p.data.cover)} alt="" width="480" height="360" loading="lazy" /></div>}
           <div class="body">
             <div class="title">{displayTitle(p.data.title, p.data.date)}</div>
             <div class="meta">{mlDate(p.data.date)} · {meta(p).minutes} മിനിറ്റ്</div>
