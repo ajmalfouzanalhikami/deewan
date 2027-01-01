@@ -825,3 +825,29 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 .thumb:has(img[src*="/cards/"]), .hero-cover:has(img[src*="/cards/"]) { background: #17396b; }
 .article-cover-card { width: min(100% - 2rem, 34rem); background: #17396b; }
 .article-cover-card img { height: auto; max-height: none; object-fit: contain; }
+
+/* series, grouped at the head of the archive; the year view stays below */
+.series-block { margin-bottom: 1rem; }
+.series-card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  padding: .8rem 1rem .85rem; margin-bottom: .6rem;
+}
+.series-card .s-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
+.series-card .s-title { font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
+.series-card .s-note { font-family: var(--font-ui); font-size: .84rem; color: var(--ink-soft); }
+.s-parts { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-top: .6rem; }
+.s-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.85rem; height: 1.85rem; padding: 0 .4rem;
+  border: 1px solid color-mix(in srgb, var(--cobalt) 30%, transparent); border-radius: 2px;
+  font-family: var(--font-ui); font-size: .82rem; color: var(--cobalt);
+  font-variant-numeric: tabular-nums; background: var(--cream);
+}
+.s-chip:hover, .s-chip:focus-visible { background: var(--cobalt); color: var(--paper); border-color: var(--cobalt); }
+.s-range { font-family: var(--font-ui); font-size: .76rem; color: var(--ink-faint); margin-inline-start: .4rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .s-parts { gap: .25rem; }
+  .s-chip { min-width: 1.6rem; height: 1.6rem; font-size: .78rem; }
+  .s-range { flex-basis: 100%; margin-inline-start: 0; margin-top: .15rem; }
+}

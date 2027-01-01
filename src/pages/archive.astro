@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { url, mlDate, displayTitle } from '../lib/site';
 import { allPosts, byYear, meta, thumb, plateGlyph, plateVariant } from '../lib/posts';
+import seriesData from '../data/series.json';
 
 const posts = await allPosts();
 const years = byYear(posts);
 const pictured = posts.filter((p) => p.data.cover).length;
+const series = Object.entries(seriesData as Record<string, any>);
+const seriesPosts = series.reduce((n, [, s]) => n + s.parts.length, 0);
 ---
 <Base title="എല്ലാ ലേഖനങ്ങളും" description={`ദീവാനിലെ ${posts.length} ലേഖനങ്ങളുടെ പൂർണ്ണ പട്ടിക, 2021 മുതൽ.`}>
   <div class="wrap-narrow" style="padding:2.4rem 0 1rem">
@@ -14,6 +17,28 @@ const pictured = posts.filter((p) => p.data.cover).length;
     <p class="ui" style="color:var(--ink-soft);font-size:.95rem">{posts.length} ലേഖനങ്ങൾ · {years.length} വർഷങ്ങൾ · ക്രമം പുതിയതിൽ നിന്ന് പഴയതിലേക്ക്</p>
   </div>
   <div class="wrap-narrow" style="padding-bottom:3rem">
+    {series.length > 0 && (
+      <section class="series-block" style="margin-top:2rem">
+        <div class="arch-year">
+          <h3>പരമ്പരകൾ<small>{series.length} പരമ്പരകൾ · {seriesPosts} ലേഖനങ്ങൾ</small></h3>
+        </div>
+        {series.map(([, s]) => (
+          <div class="series-card">
+            <div class="s-head">
+              <span class="eyebrow">പരമ്പര · {s.parts.length} ഭാഗങ്ങൾ</span>
+              <span class="s-title">{s.title}</span>
+              <span class="s-note">{s.note}</span>
+            </div>
+            <div class="s-parts">
+              {s.parts.map((part: any, i: number) => (
+                <a class="s-chip" href={url(`${part.slug}/`)} title={displayTitle(part.title, part.date)}>{i + 1}</a>
+              ))}
+              <span class="s-range">{mlDate(s.parts[0].date)} - {mlDate(s.parts[s.parts.length - 1].date)}</span>
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
     {years.map(([y, list]) => (
       <section id={`y${y}`} style="margin-top:2rem">
         <div class="arch-year">
