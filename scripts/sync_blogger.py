@@ -169,6 +169,88 @@ def clean(html, imgmap):
     return re.sub(r'\n{3,}', '\n\n', body).strip()
 
 
+# ---- what a re-import must not take away ----------------------------------
+
+# Blocks that exist only in the site's copy of a post: a map, a timeline, a
+# chart, anything the site added and Blogger never had. The sync rewrites a
+# post file whole, so without this a Blogger edit would delete them.
+SITE_ONLY_SELECTORS = ('div.map2d', 'div.map3d', 'div.tl-inline', '[data-site-only]')
+ANCHOR_CHARS = 60
+
+
+def _flat(node):
+    return re.sub(r'\s+', ' ', node.get_text(' ')).strip()
+
+
+def site_only_blocks(body_html):
+    """Remember each site-only block, and the sentence it follows."""
+    soup = BeautifulSoup(body_html, 'html.parser')
+    out, seen = [], set()
+    for sel in SITE_ONLY_SELECTORS:
+        for el in soup.select(sel):
+            if id(el) in seen:
+                continue
+            seen.add(id(el))
+            anchor = ''
+            prev = el.find_previous(string=True)
+            while prev is not None and not str(prev).strip():
+                prev = prev.find_previous(string=True)
+            if prev is not None:
+                anchor = re.sub(r'\s+', ' ', str(prev)).strip()[-ANCHOR_CHARS:]
+            out.append((str(el), anchor))
+    return out
+
+
+def restore_site_only(body_html, blocks):
+    """Put those blocks back where they were, matched by the text before them."""
+    if not blocks:
+        return body_html
+    soup = BeautifulSoup(body_html, 'html.parser')
+    for html, anchor in blocks:
+        node = BeautifulSoup(html, 'html.parser')
+        block = next(iter(node.children), None)
+        if block is None:
+            continue
+        placed = False
+        if anchor:
+            hit = None
+            for s in soup.find_all(string=True):
+                if anchor in re.sub(r'\s+', ' ', str(s)):
+                    hit = s
+            if hit is not None:
+                host = hit.find_parent(['p', 'figure', 'blockquote', 'li', 'div', 'h2', 'h3', 'h4']) or hit.parent
+                host.insert_after(block)
+                placed = True
+        if not placed:
+            soup.append(block)
+    return str(soup)
+
+
+def tidy_blocks(body_html):
+    """The article pages expect an image to be its own figure and paragraphs to
+    be flat; Blogger sometimes nests one inside the other. Structure only, not
+    a word moves."""
+    soup = BeautifulSoup(body_html, 'html.parser')
+    for p in list(soup.find_all('p')):
+        if p.find('p') is not None:
+            p.unwrap()
+    for p in list(soup.find_all('p')):
+        if p.find('p') is not None or p.find('img') is None or p.get_text(' ', strip=True):
+            continue
+        fig = soup.new_tag('figure')
+        for img in p.find_all('img'):
+            classes = img.get('class') or []
+            if 'post-img' not in classes:
+                img['class'] = classes + ['post-img']
+            fig.append(img.extract())
+        p.replace_with(fig)
+    # a <br> left between two blocks is spacing the page already provides
+    for br in soup.find_all('br'):
+        if br.parent is soup:
+            br.decompose()
+    return str(soup)
+
+
 def plain(html):
     return re.sub(r'\s+', ' ', BeautifulSoup(html, 'html.parser').get_text(' ')).strip()
 
@@ -314,6 +396,13 @@ def import_post(slug, entry):
             if not cover:
                 cover = site
     body = clean(html, imgmap)
+    # blocks the site added (a map, a timeline) are not on Blogger, so they are
+    # carried across instead of being replaced by what the blog returns
+    here = os.path.join(POSTS, slug.replace('/', '-') + '.md')
+    if os.path.exists(here):
+        _, old_body = read_frontmatter(here)
+        body = restore_site_only(body, site_only_blocks(old_body))
+    body = tidy_blocks(body)
     text = plain(html)
     cut = text[:240]
     sp = cut.rfind(' ')
