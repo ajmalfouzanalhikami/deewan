@@ -695,3 +695,84 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, summary, figcaption
 .map2d-range{width:100%;margin:.7rem 0 .2rem;accent-color:#9c5a3c}
 .map2d-stamp{font-family:Manjari,'Noto Serif Malayalam',sans-serif;font-size:.78rem;color:#56503f;letter-spacing:.02em}
 @media(max-width:560px){.map2d{padding:.7rem .6rem .6rem}.map2d-label{font-size:.62rem;padding:.08rem .42rem}}
+
+/* ============ archive listing ============ */
+.arch-year {
+  display: flex; align-items: baseline; gap: .8rem;
+  border-top: 1px solid var(--line); padding-top: .9rem; margin-bottom: .9rem;
+}
+.arch-year h3 { font-size: 1.9rem; color: var(--cobalt); font-family: var(--font-ui); letter-spacing: .04em; }
+.arch-year h3 small { display: block; font-size: .72rem; letter-spacing: .2em; color: var(--ink-faint); font-weight: 400; margin-top: .15rem; }
+
+.arch-grid { display: grid; gap: .55rem; }
+@media (min-width: 780px) { .arch-grid { grid-template-columns: 1fr 1fr; gap: .7rem 1rem; } }
+
+.arch-card {
+  display: grid; grid-template-columns: 5.4rem 1fr; gap: .8rem; align-items: center;
+  padding: .45rem; border: 1px solid transparent; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s, border-color .3s, background .3s;
+}
+.arch-card:hover, .arch-card:focus-visible {
+  transform: translateY(-2px); background: var(--paper);
+  border-color: var(--line); box-shadow: var(--shadow); color: inherit;
+}
+@media (min-width: 780px) {
+  .arch-card { grid-template-columns: 7.6rem 1fr; gap: .95rem; padding: .5rem; }
+}
+
+.arch-plate {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 2px; background: var(--paper);
+}
+.arch-plate img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s ease; }
+.arch-card:hover .arch-plate img { transform: scale(1.045); }
+
+/* A post with no picture of its own gets a title plate: the first letter of
+   its title, ink on paper, in the same frame the photographs sit in. Six
+   variants of frame, ornament and ink keep a run of plates from looking like
+   a stack of identical placeholders. */
+.arch-glyph {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+.arch-glyph > span {
+  position: relative; z-index: 1;
+  font-family: var(--font-body); font-size: 1.75rem; line-height: 1; font-weight: 600;
+}
+.arch-glyph::before, .arch-glyph::after { content: ''; position: absolute; pointer-events: none; }
+
+/* frame */
+.arch-glyph::before { inset: 4px; border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent); border-radius: 1px; }
+.arch-glyph[data-v='1']::before { inset: 6px; border-color: color-mix(in srgb, var(--ink) 26%, transparent); }
+.arch-glyph[data-v='2']::before { inset: 4px; border-color: color-mix(in srgb, var(--gold) 30%, transparent); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px color-mix(in srgb, var(--gold) 30%, transparent); }
+.arch-glyph[data-v='3']::before { inset: 4px; border: 1px dashed color-mix(in srgb, var(--gold) 45%, transparent); }
+.arch-glyph[data-v='4']::before { inset: 0; border: 0; background-image: var(--tile); background-size: 44px 44px; opacity: .16; }
+.arch-glyph[data-v='5']::before { inset: 4px; border-color: color-mix(in srgb, var(--cobalt) 26%, transparent); }
+
+/* ornament */
+.arch-glyph::after {
+  left: 50%; bottom: 15%; transform: translateX(-50%);
+  width: 12px; height: 1px; background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.arch-glyph[data-v='1']::after { content: '\274B'; width: auto; height: auto; bottom: 12%; background: none; color: color-mix(in srgb, var(--gold) 85%, transparent); font-size: .5rem; line-height: 1; }
+.arch-glyph[data-v='2']::after { width: 5px; height: 5px; border-radius: 50%; bottom: 16%; background: color-mix(in srgb, var(--terra) 55%, transparent); }
+.arch-glyph[data-v='3']::after { content: none; }
+.arch-glyph[data-v='4']::after { content: none; }
+.arch-glyph[data-v='5']::after { width: 18px; background: color-mix(in srgb, var(--cobalt) 40%, transparent); }
+
+/* ink */
+.arch-glyph[data-v='1'] > span { color: var(--cobalt); }
+.arch-glyph[data-v='2'] > span { color: var(--terra); }
+.arch-glyph[data-v='3'] > span { color: var(--ink-soft); }
+.arch-glyph[data-v='4'] > span { color: var(--ink); }
+.arch-glyph[data-v='5'] > span { color: var(--turq); }
+@media (min-width: 780px) { .arch-glyph > span { font-size: 2.1rem; } }
+.arch-text { display: flex; flex-direction: column; gap: .12rem; min-width: 0; }
+.arch-text time { font-family: var(--font-ui); font-size: .73rem; letter-spacing: .03em; color: var(--ink-faint); }
+.arch-title { font-size: .96rem; line-height: 1.5; }
+.arch-meta { font-family: var(--font-ui); font-size: .7rem; color: var(--ink-faint); }
+@media (min-width: 780px) {
+  .arch-title { font-size: 1rem; line-height: 1.52; }
+}

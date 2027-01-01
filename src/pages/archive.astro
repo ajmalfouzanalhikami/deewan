@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url, mlDate, displayTitle } from '../lib/site';
-import { allPosts, byYear, meta } from '../lib/posts';
+import { allPosts, byYear, meta, thumb, plateGlyph, plateVariant } from '../lib/posts';
 
 const posts = await allPosts();
 const years = byYear(posts);
+const pictured = posts.filter((p) => p.data.cover).length;
 ---
 <Base title="എല്ലാ ലേഖനങ്ങളും" description={`ദീവാനിലെ ${posts.length} ലേഖനങ്ങളുടെ പൂർണ്ണ പട്ടിക, 2021 മുതൽ.`}>
   <div class="wrap-narrow" style="padding:2.4rem 0 1rem">
@@ -15,16 +16,28 @@ const years = byYear(posts);
   <div class="wrap-narrow" style="padding-bottom:3rem">
     {years.map(([y, list]) => (
       <section id={`y${y}`} style="margin-top:2rem">
-        <div class="tl-year" style="border-top:1px solid var(--line);padding-top:1rem">
+        <div class="arch-year">
           <h3>{y}<small>{list.length} ലേഖനങ്ങൾ</small></h3>
-          <div class="tl-items">
-            {list.map((p) => (
-              <a class="tl-item" href={url(`${p.data.slug}/`)}>
+        </div>
+        <div class="arch-grid">
+          {list.map((p) => (
+            <a class="arch-card" href={url(`${p.data.slug}/`)}>
+              <span class="arch-plate">
+                {p.data.cover ? (
+                  <img src={thumb(p.data.cover)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="arch-glyph" data-v={plateVariant(p.data.slug)} aria-hidden="true">
+                    <span>{plateGlyph(p.data.title, p.data.date)}</span>
+                  </span>
+                )}
+              </span>
+              <span class="arch-text">
                 <time>{mlDate(p.data.date)}</time>
-                <span class="t">{displayTitle(p.data.title, p.data.date)} <span class="ui" style="font-size:.76rem;color:var(--ink-faint)">· {meta(p).minutes} മിനിറ്റ്</span></span>
-              </a>
-            ))}
-          </div>
+                <span class="arch-title">{displayTitle(p.data.title, p.data.date)}</span>
+                <span class="arch-meta">{meta(p).minutes} മിനിറ്റ് വായന</span>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
     ))}
