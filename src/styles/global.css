@@ -492,7 +492,7 @@ input[type='range'] { width: 100%; accent-color: var(--cobalt); }
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   .mobile-nav {
     position: fixed; inset-inline: 0; bottom: 0; z-index: 75;
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr);
     background: color-mix(in srgb, var(--cream) 95%, transparent);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);

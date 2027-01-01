@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, mlDate, displayTitle } from '../lib/site';
+import { allPosts, meta } from '../lib/posts';
+import picks from '../data/start-here.json';
+
+const posts = await allPosts();
+const bySlug = new Map(posts.map((p) => [p.data.slug, p]));
+const route = picks
+  .map((pick, i) => ({ ...pick, n: i + 1, post: bySlug.get(pick.slug) }))
+  .filter((r) => r.post);
+---
+<Base title="ഇവിടെ തുടങ്ങുക" description="ദീവാനിൽ ആദ്യമായി എത്തിയവർക്കായി ഒമ്പത് ലേഖനങ്ങളുടെ ഒരു വഴി.">
+  <div class="wrap-narrow start">
+    <div class="eyebrow">ആദ്യ വായന</div>
+    <h1>ഇവിടെ തുടങ്ങുക</h1>
+    <p class="intro">
+      ഇവിടെ എൺപത്തിയെട്ട് ലേഖനങ്ങൾ ക്രമത്തിൽ കിടക്കുന്നു; എവിടെ നിന്ന് തുടങ്ങണമെന്നാണ് ഈ പേജ് പറയുന്നത്.
+      താഴെ ഒമ്പത് എഴുത്തുകൾ, ഓരോന്നും എന്താണെന്ന് ഒരു വരിയിൽ. മുകളിൽ നിന്ന് താഴേക്ക് വായിച്ചാൽ ഒരു വഴിയാണ്, പട്ടികയല്ല.
+    </p>
+    <ol class="route">
+      {route.map((r) => (
+        <li>
+          <a href={url(`${r.post.data.slug}/`)}>
+            <span class="num" aria-hidden="true">{String(r.n).padStart(2, '0')}</span>
+            <span class="body">
+              <span class="title">{displayTitle(r.post.data.title, r.post.data.date)}</span>
+              <span class="line">{r.line}</span>
+              <span class="meta">
+                <time datetime={r.post.data.date}>{mlDate(r.post.data.date)}</time>
+                <i aria-hidden="true">·</i>
+                <span>{meta(r.post).minutes} മിനിറ്റ്</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+<style>
+  .start { padding: 2.4rem 0 3rem; }
+  .start h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: .4rem 0 .8rem; }
+  .start .intro { color: var(--ink-soft); max-width: 36rem; line-height: 1.85; font-size: .98rem; }
+  .route { list-style: none; margin: 2.2rem 0 0; padding: 0; }
+  .route li + li { border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+  .route a { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; padding: 1.35rem 0; text-decoration: none; color: inherit; }
+  .num { font-family: var(--font-ui); font-size: .78rem; letter-spacing: .1em; color: var(--ink-faint); padding-top: .4rem; }
+  .title { display: block; font-size: 1.16rem; line-height: 1.55; color: var(--ink); }
+  .line { display: block; margin-top: .4rem; color: var(--ink-soft); font-size: .96rem; line-height: 1.8; }
+  .meta { display: block; margin-top: .55rem; font-family: var(--font-ui); font-size: .74rem; color: var(--ink-faint); letter-spacing: .02em; }
+  .meta i { font-style: normal; margin: 0 .4rem; }
+  .route a:hover .title, .route a:focus-visible .title { color: var(--cobalt); }
+  @media (max-width: 560px) {
+    .route a { grid-template-columns: 1.9rem 1fr; gap: .7rem; }
+    .title { font-size: 1.06rem; }
+  }
+</style>
