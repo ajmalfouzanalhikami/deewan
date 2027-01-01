@@ -47,6 +47,8 @@ import datetime
 from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image, ImageDraw, ImageFont
 
+from house_style import apply_to_html
+
 BASE = 'https://deewanbyfouzan.blogspot.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, 'src', 'content', 'posts')
@@ -403,6 +405,9 @@ def import_post(slug, entry):
         _, old_body = read_frontmatter(here)
         body = restore_site_only(body, site_only_blocks(old_body))
     body = tidy_blocks(body)
+    # his rule: no em dash, a gloss reads as a comma, a range keeps a hyphen.
+    # The same function the one-off pass used, so a re-import cannot undo it.
+    body = apply_to_html(body)
     text = plain(html)
     cut = text[:240]
     sp = cut.rfind(' ')
