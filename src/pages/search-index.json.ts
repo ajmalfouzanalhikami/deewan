@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { allPosts } from '../lib/posts';
-import { url, mlDate, displayTitle, plain } from '../lib/site';
+import { url, mlDate, displayTitle, plain, year } from '../lib/site';
 
 export const GET: APIRoute = async () => {
   const posts = await allPosts();
@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
         url: url(`${p.data.slug}/`),
         date: p.data.date,
         dateText: mlDate(p.data.date),
-        year: new Date(p.data.date).getFullYear(),
+        year: year(p.data.date),
         labels: p.data.labels,
         text: plain(raw, 4000),
       };

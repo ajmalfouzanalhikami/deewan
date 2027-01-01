@@ -20,13 +20,23 @@ const ML_MONTHS = [
   'ജൂലൈ', 'ഓഗസ്റ്റ്', 'സെപ്റ്റംബർ', 'ഒക്ടോബർ', 'നവംബർ', 'ഡിസംബർ',
 ];
 
+// He writes in Kerala, so a post's date is the day it was there, not the day
+// the build machine happens to be on. Cloudflare builds in UTC: a post filed at
+// 3:31 am IST would otherwise print as the previous day. India has no DST, so
+// shifting by the fixed offset and reading UTC fields is exact.
+const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
+
+function istFields(iso: string): Date {
+  return new Date(new Date(iso).getTime() + IST_OFFSET_MS);
+}
+
 export function mlDate(iso: string): string {
-  const d = new Date(iso);
-  return `${d.getDate()} ${ML_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const d = istFields(iso);
+  return `${d.getUTCDate()} ${ML_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 export function year(iso: string): number {
-  return new Date(iso).getFullYear();
+  return istFields(iso).getUTCFullYear();
 }
 
 export function readingTime(words: number): number {
