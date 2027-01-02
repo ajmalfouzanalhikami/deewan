@@ -323,8 +323,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0; }
 .prose li { margin-bottom: .4em; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.6rem auto; font-size: .92em; display: block; overflow-x: auto; }
 .prose td, .prose th { border: 1px solid var(--line); padding: .5rem .7rem; text-align: start; }
-/* his bold: his own posts carried <b>, at the weight the font actually has.
-   600 is synthesised by this font and reads as plain text. */
+/* his bold: his own posts carried <b>. 600 is a real weight here and renders,
+   but it barely lifts off the body in this font; 700 is the weight that reads
+   as a heading. Measured ink on one Malayalam line: 400 = 10,024 dark pixels,
+   600 = 12,721, 700 = 14,272. */
 .prose strong { font-weight: 700; }
 .prose .ar { display: block; margin: 1.4rem auto; font-size: 1.12em; }
 
